@@ -1,5 +1,5 @@
 import { html, put, $, icon, on, seg, segs } from '../lib/dom.js';
-import { store, poze } from '../lib/store.js';
+import { store, poze, planuri } from '../lib/store.js';
 import { toast, ask, save, pick } from '../lib/ui.js';
 import { beep, audio } from '../lib/sound.js';
 
@@ -12,7 +12,7 @@ export default function (el) {
     <label class="switch"><span><b>Fără sunete</b><br><span class="muted">Oprește alarmele, metronomul și vocea.</span></span><input type="checkbox" data-k="mut" ${store.get('mut', false) ? 'checked' : ''}></label>
     <button type="button" class="btn btn--line" data-snd>${icon('volume')}Probează sunetul</button>
   </section>
-  <section class="sheet"><h2>Fără internet</h2><p>După prima vizită, site-ul rămâne pe dispozitiv și merge și fără semnal. Harta are nevoie de internet, în afară de zonele pe care le-ai deschis deja.</p><div id="off" aria-live="polite"></div></section>
+  <section class="sheet"><h2>Fără internet</h2><p>După prima vizită, site-ul rămâne pe dispozitiv și merge și fără semnal. Pe hartă rămân zonele pe care le-ai deschis deja. Alte zone le descarci dinainte din hartă, de la butonul „Straturi”.</p><div id="off" aria-live="polite"></div></section>
   <section class="sheet"><h2>Datele tale</h2><p>Inventarul, jurnalele, planurile, fotografiile și recordurile stau doar pe acest dispozitiv. Nu se trimit nicăieri. Fă o copie înainte să schimbi telefonul sau ca să le dai unui coleg.</p>
     <div class="btnrow"><button type="button" class="btn" data-exp>${icon('download')}Salvează o copie</button><button type="button" class="btn btn--line" data-imp>${icon('upload')}Încarcă o copie</button></div>
     <button type="button" class="textbtn" data-del style="color:var(--fire-t)">${icon('trash')}Șterge tot de pe acest dispozitiv</button></section></div>`);
@@ -22,7 +22,7 @@ export default function (el) {
   $('[data-exp]', el).onclick = async () => {
     const p = await poze.all().catch(() => []), b64 = b => new Promise(ok => { const r = new FileReader(); r.onload = () => ok(r.result); r.readAsDataURL(b); });
     const g = await Promise.all(p.map(async x => ({ ...x, img: x.img instanceof Blob ? await b64(x.img) : x.img })));
-    save(`ghidul-pompierului-${new Date().toISOString().slice(0, 10)}.json`, JSON.stringify({ app: 'ghidul-pompierului', v: 1, date: store.all(), galerie: g }), 'application/json'); toast('Copia a fost salvată');
+    save(`ghidul-pompierului-${new Date().toISOString().slice(0, 10)}.json`, JSON.stringify({ app: 'ghidul-pompierului', v: 1, date: store.all(), galerie: g, planuri: await planuri.all().catch(() => []) }), 'application/json'); toast('Copia a fost salvată');
   };
   $('[data-imp]', el).onclick = async () => {
     const [f] = await pick('.json,application/json'); if (!f) return;
@@ -31,10 +31,10 @@ export default function (el) {
       if (!await ask('Încarci copia?', 'Datele din fișier le înlocuiesc pe cele cu același nume de pe acest dispozitiv.', 'Încarcă')) return;
       Object.entries(d.date || {}).forEach(([k, v]) => store.set(k, v));
       for (const x of d.galerie || []) { const r = await fetch(x.img); await poze.put({ ...x, img: await r.blob() }); }
-      toast('Copia a fost încărcată');
+      for (const x of d.planuri || []) if (x?.id && x.d) await planuri.put(x); toast('Copia a fost încărcată');
     } catch { toast('Fișierul nu este o copie făcută cu acest site'); }
   };
-  $('[data-del]', el).onclick = async () => { if (!await ask('Ștergi tot?', 'Se șterg inventarul, jurnalele, planurile, fotografiile și recordurile. Nu le poți recupera fără o copie salvată.', 'Șterge tot', { danger: true })) return; Object.keys(store.all()).forEach(k => store.del(k)); await poze.clear().catch(() => {}); toast('Datele au fost șterse'); };
+  $('[data-del]', el).onclick = async () => { if (!await ask('Ștergi tot?', 'Se șterg inventarul, jurnalele, planurile, fotografiile și recordurile. Nu le poți recupera fără o copie salvată.', 'Șterge tot', { danger: true })) return; Object.keys(store.all()).forEach(k => store.del(k)); await poze.clear().catch(() => {}); await planuri.clear().catch(() => {}); toast('Datele au fost șterse'); };
 
   const off = $('#off', el);
   const draw = async () => {

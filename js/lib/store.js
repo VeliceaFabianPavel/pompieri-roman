@@ -9,6 +9,6 @@ export const store = {
 };
 
 let dbp;
-const open = () => (dbp ||= new Promise((ok, no) => { const r = indexedDB.open('ghidul-pompierului', 1); r.onupgradeneeded = () => { r.result.createObjectStore('galerie', { keyPath: 'id' }); }; r.onsuccess = () => ok(r.result); r.onerror = () => no(r.error); }));
-const run = async (mode, fn) => { const db = await open(); return new Promise((ok, no) => { const tx = db.transaction('galerie', mode), q = fn(tx.objectStore('galerie')); tx.oncomplete = () => ok(q?.result); tx.onerror = tx.onabort = () => no(tx.error); }); };
-export const poze = { all: () => run('readonly', s => s.getAll()), put: v => run('readwrite', s => s.put(v)), del: id => run('readwrite', s => s.delete(id)), clear: () => run('readwrite', s => s.clear()) };
+const open = () => (dbp ||= new Promise((ok, no) => { const r = indexedDB.open('ghidul-pompierului', 2); r.onupgradeneeded = () => ['galerie', 'planuri'].forEach(n => { if (!r.result.objectStoreNames.contains(n)) r.result.createObjectStore(n, { keyPath: 'id' }); }); r.onsuccess = () => ok(r.result); r.onerror = () => { dbp = null; no(r.error); }; }));
+const lada = n => { const run = async (mode, fn) => { const db = await open(); return new Promise((ok, no) => { const tx = db.transaction(n, mode), q = fn(tx.objectStore(n)); tx.oncomplete = () => ok(q?.result); tx.onerror = tx.onabort = () => no(tx.error); }); }; return { all: () => run('readonly', s => s.getAll()), get: id => run('readonly', s => s.get(id)), put: v => run('readwrite', s => s.put(v)), del: id => run('readwrite', s => s.delete(id)), clear: () => run('readwrite', s => s.clear()) }; };
+export const poze = lada('galerie'), planuri = lada('planuri');

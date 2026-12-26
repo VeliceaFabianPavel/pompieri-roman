@@ -42,7 +42,7 @@ async function route() {
   const same = main.dataset.view === (page?.id || first) && cleanup?.route;
   if (same) { cleanup.route(path.slice((page?.id || first).length + 1), q); mark(page, first); watchTitle(); return; }
   try { cleanup?.off?.(); } catch (e) { console.error(e); }
-  cleanup = null; $$('dialog[open]').forEach(d => d.close());
+  cleanup = null; delete root.dataset.plin; $$('dialog[open]').forEach(d => d.close());
   main.className = 'main'; main.dataset.view = page?.id || first; delete main.dataset.tone; if (page) main.dataset.tone = page.tone;
   document.title = (page ? page.t + ' · ' : GROUPS[first] ? GROUPS[first].t + ' · ' : '') + 'Ghidul pompierului';
   $('#title').textContent = page?.ts || page?.t || GROUPS[first]?.t || { cauta: 'Caută', setari: 'Setări', despre: 'Despre și surse' }[first] || '';

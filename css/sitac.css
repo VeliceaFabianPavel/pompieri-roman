@@ -1,0 +1,178 @@
+/* Harta SITAC: pagină pe tot ecranul. Pe telefon uneltele sunt jos, sub deget; pe calculator panoul stă mereu deschis. */
+:root[data-plin] .side, :root[data-plin] .tabbar { display: none; }
+:root[data-plin] .shell { grid-template: "top" auto "main" minmax(0, 1fr) / minmax(0, 1fr); height: 100dvh; min-height: 0; }
+:root[data-plin] .top__row { display: flex; }
+:root[data-plin] .top { position: relative; border-bottom: 1px solid var(--rule); }
+:root[data-plin] #title { opacity: 1; }
+:root[data-plin] .main { padding: 0; overflow: hidden; }
+:root[data-plin] .toasts { inset-block-end: calc(5.5rem + env(safe-area-inset-bottom)); }
+
+.sit { height: 100%; display: grid; grid-template: "m" minmax(0, 1fr) "t" auto / minmax(0, 1fr); }
+.sit__m { grid-area: m; position: relative; min-width: 0; min-height: 0; overflow: hidden; background: var(--sunk); }
+.sit__h { position: absolute; inset: 0; }
+.sit__h canvas { outline-offset: -4px; }
+.sit__load { position: absolute; inset: 0; min-height: 0; background: var(--bg); }
+.sit__p { display: none; }
+.sit__t { grid-area: t; display: grid; grid-template-columns: repeat(5, 1fr); background: var(--sheet); border-top: 1px solid var(--rule); padding-bottom: env(safe-area-inset-bottom); z-index: 3; }
+.sit__t button { min-height: 4.25rem; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .1875rem; background: none; border: 0; font-size: .9375rem; font-weight: 650; color: var(--ink); }
+.sit__t .ic { width: 1.625rem; height: 1.625rem; }
+.sit__t [aria-current] { background: var(--ink); color: var(--sheet); }
+
+.sit__tl, .sit__tr { position: absolute; top: .625rem; display: flex; gap: .5rem; z-index: 2; }
+.sit__tl { left: .625rem; flex-wrap: wrap; max-width: calc(100% - 4.75rem); }
+.sit__tr { right: .625rem; flex-direction: column; }
+.sit__b { position: absolute; inset: auto 0 0; display: grid; justify-items: end; gap: .625rem; pointer-events: none; z-index: 2; }
+.sit__b > * { pointer-events: auto; }
+.sit__br { display: flex; gap: .5rem; margin: 0 .625rem .625rem; }
+.mb { min-width: 3rem; height: 3rem; display: inline-flex; align-items: center; justify-content: center; gap: .4375rem; padding: 0; background: var(--sheet); color: var(--ink); border: 1.5px solid var(--edge); border-radius: var(--r); touch-action: manipulation; }
+.mb .ic { width: 1.5rem; height: 1.5rem; }
+.mb > b { font: 800 1.1875rem/1 var(--cond); }
+.mb[aria-pressed=true] { background: var(--ink); color: var(--sheet); border-color: var(--ink); }
+.mb:disabled { color: var(--edge); border-color: var(--rule); }
+.mb--v, .mb--l { padding: 0 .75rem; font-weight: 700; font-variant-numeric: tabular-nums; }
+.mb--v svg:not(.ic) { width: 1.625rem; height: 1.625rem; color: var(--water-t); }
+.mb--l { background: var(--med); border-color: var(--med); color: #fff; }
+.mb[hidden], .sit__c[hidden], .sit__x[hidden] { display: none; }
+.sit__x { position: absolute; left: 50%; top: 50%; width: 2.75rem; height: 2.75rem; margin: -1.375rem 0 0 -1.375rem; pointer-events: none; z-index: 1; background: linear-gradient(#e6007e, #e6007e) 50% 0 / 2.5px 1rem no-repeat, linear-gradient(#e6007e, #e6007e) 50% 100% / 2.5px 1rem no-repeat, linear-gradient(#e6007e, #e6007e) 0 50% / 1rem 2.5px no-repeat, linear-gradient(#e6007e, #e6007e) 100% 50% / 1rem 2.5px no-repeat; }
+.sit[data-mod=liber] .maplibregl-canvas { cursor: crosshair; touch-action: none; }
+
+/* cartela de jos */
+.sit__c { width: 100%; max-height: min(56dvh, 27rem); overflow-y: auto; overscroll-behavior: contain; background: var(--sheet); border-top: 1.5px solid var(--edge); padding: .625rem .75rem .75rem; }
+.sit__c > * + * { margin-top: .625rem; }
+.ct { display: flex; align-items: center; gap: .75rem; }
+.ct__t { flex: 1; min-width: 0; display: grid; }
+.ct__t b { font: 800 1.3125rem/1.15 var(--cond); overflow-wrap: anywhere; }
+.ct__t span { color: var(--ink-2); }
+.ct .semn { flex: none; width: 2.75rem; height: 2.75rem; }
+.ct .semn--v { width: 4rem; height: 2rem; }
+.ct__p { display: grid; grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr)); gap: .625rem .75rem; }
+.ct__et { grid-column: 1 / -1; }
+.ct__et .seg { margin-top: .3125rem; gap: .375rem; }
+.ct__et .seg button { min-width: 2.875rem; padding-inline: .5rem; }
+.ct__et .seg [aria-pressed=true] { background: var(--fire); border-color: var(--fire); color: #fff; }
+.ct__j { color: var(--ink-2); }
+.abs { display: flex; flex-wrap: wrap; gap: .375rem; }
+.abs > * { flex: 1 1 5rem; }
+.vol { display: grid; grid-template-columns: repeat(4, 1fr); gap: .5rem; }
+.vol button { min-height: 4.5rem; border: 1.5px solid var(--edge); border-radius: var(--r); background: var(--sunk); color: var(--ink); display: grid; place-items: center; touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
+.vol button:active { background: var(--ink); color: var(--sheet); }
+.vol .ic { width: 2rem; height: 2rem; }
+.lv { display: flex; align-items: center; gap: .625rem; font-weight: 700; }
+.lv i { flex: none; width: .875rem; height: .875rem; border-radius: 50%; background: var(--amber); }
+.lv i.on { background: var(--med); }
+.forma { display: grid; gap: .75rem; }
+.inp--cod { font: 800 1.75rem/1 var(--cond); letter-spacing: .08em; text-transform: uppercase; }
+.det summary { min-height: 2.75rem; font-weight: 700; cursor: pointer; }
+.det > * + * { margin-top: .625rem; }
+.ab { min-height: 3.5rem; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .1875rem; padding: .25rem; border: 0; border-radius: var(--r); background: var(--sunk); color: var(--ink); font-size: .9375rem; font-weight: 600; line-height: 1.1; min-width: 0; }
+.ab .ic { width: 1.375rem; height: 1.375rem; }
+.sit:is([data-mod=derul], [data-mod=condu]) .sit__br { visibility: hidden; }
+.sit input[type=range] { width: 100%; height: 2.75rem; accent-color: var(--fire); }
+
+/* semne și panouri */
+.semn { width: 2.75rem; height: 2.75rem; overflow: visible; flex: none; }
+.semn--v { width: 100%; max-width: 4.5rem; height: 1.75rem; }
+.semn__t { font-family: var(--cond); font-weight: 800; }
+.semne { display: grid; grid-template-columns: repeat(auto-fill, minmax(5.5rem, 1fr)); gap: .375rem; }
+.semne button { min-height: 6rem; display: grid; grid-template-rows: 2.875rem auto; justify-items: center; align-items: center; align-content: start; gap: .25rem; padding: .5rem .25rem .375rem; border: 1px solid var(--rule); border-radius: var(--r); background: var(--sheet); color: var(--ink); font-size: .9375rem; font-weight: 600; line-height: 1.12; text-align: center; touch-action: manipulation; overflow-wrap: anywhere; }
+.semne button:active { background: var(--sunk); }
+.semne .semn { width: 2.5rem; height: 2.5rem; }
+.semne .semn--v { width: 4rem; height: 1.75rem; }
+:root[data-theme=noapte] .semne .semn, :root[data-theme=noapte] .ct .semn:not(.ic), :root[data-theme=noapte] .tipar .semn { background: #dfe5e8; border-radius: 4px; padding: 1px; }
+.sit__g > * + * { margin-top: .625rem; }
+.sit__pb > * + * { margin-top: 1rem; }
+.sit__pb .sit__g + .sit__g { margin-top: 1.375rem; }
+.sit__pb h3 { font: 750 1.1875rem/1.2 var(--sans); }
+.sit__fel .seg > button { min-height: 2.875rem; }
+.find--s .inp { min-height: 3rem; font-size: 1.0625rem; }
+.roza { display: grid; grid-template-columns: repeat(3, minmax(0, 4.75rem)); justify-content: center; gap: .375rem; }
+.roza button, .roza b { min-height: 3.5rem; border: 1.5px solid var(--edge); border-radius: var(--r); background: var(--sheet); font: 750 1.1875rem/1 var(--sans); display: grid; place-items: center; }
+.roza b { border: 0; color: var(--water-t); }
+.roza svg { width: 2.75rem; height: 2.75rem; }
+.roza [aria-pressed=true] { background: var(--water); border-color: var(--water); color: #fff; }
+.baze { display: grid; grid-template-columns: repeat(3, 1fr); gap: .5rem; }
+.baze button { display: grid; align-content: start; gap: .25rem; padding: .375rem .375rem .625rem; text-align: left; border: 1.5px solid var(--edge); border-radius: var(--r); background: var(--sheet); color: var(--ink); }
+.baze span { font-size: .9375rem; color: var(--ink-2); line-height: 1.2; }
+.baze i { display: block; height: 3.5rem; border-radius: 3px; border: 1px solid var(--rule); }
+.baza--harta { background: linear-gradient(68deg, transparent 46%, #c9b06a 46% 48%, #ffefbd 48% 58%, #c9b06a 58% 60%, transparent 60%), linear-gradient(-20deg, transparent 60%, #fff 60% 67%, transparent 67%), #e6e9e8; }
+.baza--satelit { background: linear-gradient(68deg, transparent 46%, #8d8b84 46% 56%, transparent 56%), linear-gradient(-20deg, #56684a 40%, transparent 40%), linear-gradient(110deg, #6d7d57 50%, #7c7a62 50%); }
+.baza--foaie { background: linear-gradient(#dfe5e8 1px, transparent 1px) 0 0 / 100% .75rem, #fff; }
+.baze [aria-pressed=true] { background: var(--ink); color: var(--sheet); border-color: var(--ink); }
+.baze [aria-pressed=true] span { color: inherit; }
+.sit__pb progress { width: 100%; height: .75rem; accent-color: var(--med); }
+.sit__pb form > .btn { margin-top: .5rem; }
+.rand { display: flex; gap: .5rem; align-items: stretch; }
+.rand > .inp, .rand > .row { flex: 1; min-width: 0; }
+.sit__pb .rand > .btn { margin: 0; padding-inline: .875rem; }
+.rand > .iconbtn { align-self: center; }
+.semnal { width: 100%; display: flex; gap: .625rem; align-items: flex-start; text-align: left; padding: .6875rem .75rem; border: 0; border-radius: var(--r); background: var(--amber-w); color: var(--ink); font-weight: 600; line-height: 1.25; }
+.semnal .ic { flex: none; color: var(--amber-t); }
+.semnal--stop { background: var(--fire); color: #fff; }
+.semnal--stop .ic { color: inherit; }
+.semnal + .semnal { margin-top: .375rem; }
+.soc { display: grid; }
+.soc > div { display: grid; grid-template-columns: 7.25rem minmax(0, 1fr); gap: .75rem; padding: .5rem 0; border-top: 1px solid var(--rule); align-items: baseline; }
+.soc dt { color: var(--ink-2); }
+.soc dd { margin: 0; font-weight: 650; font-variant-numeric: tabular-nums; }
+.soc .textbtn { min-height: 0; padding: 0; font: inherit; font-weight: 650; }
+.vicr { display: flex; gap: .3125rem; }
+.vicr i { font-style: normal; min-width: 2.125rem; text-align: center; border-radius: 3px; padding: .125rem .375rem; color: #fff; }
+.vic--rosu { background: #c5131c; }
+.vicr .vic--galben { background: #ffcc2e; color: #10171c; }
+.vic--verde { background: #0a7a45; }
+.vic--negru { background: #10171c; outline: 1px solid var(--edge); }
+.mes li { display: grid; grid-template-columns: 3.25rem minmax(0, 1fr); gap: .5rem; padding: .4375rem 0; border-top: 1px solid var(--rule); }
+.mes b { font-variant-numeric: tabular-nums; }
+.qr { display: grid; place-items: center; }
+.qr svg { width: min(100%, 24rem); height: auto; border: 1px solid var(--rule); }
+.codm { font: 800 2.75rem/1 var(--cond); letter-spacing: .06em; text-align: center; padding: .75rem 0; }
+
+/* controalele bibliotecii de hartă */
+.maplibregl-ctrl-bottom-left { z-index: 1; }
+.maplibregl-ctrl.maplibregl-ctrl-scale { background: rgb(255 255 255 / .82); color: #10171c; border-color: #10171c; font: 650 .875rem/1.2 var(--sans); margin: 0 0 .5rem .625rem; }
+.maplibregl-ctrl.maplibregl-ctrl-attrib { font: 500 .8125rem/1.35 var(--sans); background: rgb(255 255 255 / .86); color: #10171c; margin: 0 0 .5rem .625rem; max-width: calc(100vw - 9rem); }
+.maplibregl-ctrl-attrib a { color: inherit; }
+.maplibregl-ctrl-attrib.maplibregl-compact .maplibregl-ctrl-attrib-button { width: 24px; height: 24px; }
+
+/* telefon ținut pe lat: uneltele trec în stânga */
+@media (max-width: 63.99em) and (max-height: 31em) and (orientation: landscape) {
+  :root[data-plin] { --bar: 2.75rem; }
+  .sit { grid-template: "t m" minmax(0, 1fr) / 4.75rem minmax(0, 1fr); }
+  .sit__t { grid-template-columns: 1fr; grid-auto-rows: 1fr; border: 0; border-right: 1px solid var(--rule); padding: 0 0 0 env(safe-area-inset-left); overflow-y: auto; }
+  .sit__t button { min-height: 3rem; font-size: .875rem; }
+  .sit__c { width: min(26rem, 100%); max-height: 70dvh; border: 1.5px solid var(--edge); border-width: 1.5px 0 0 1.5px; }
+  .sit__tr { flex-direction: row; }
+}
+@media (min-width: 40em) {
+  .sit__c { width: min(29rem, calc(100% - 1.25rem)); margin: 0 .625rem .625rem; border: 1.5px solid var(--edge); border-radius: var(--r); }
+}
+@media (min-width: 64em) {
+  .sit { grid-template: "t m p" minmax(0, 1fr) / 5.25rem minmax(0, 1fr) 24rem; }
+  .sit__t { grid-template-columns: 1fr; align-content: start; border: 0; border-right: 1px solid var(--rule); }
+  .sit__t button { min-height: 4.75rem; }
+  .sit__p { grid-area: p; display: block; overflow-y: auto; overscroll-behavior: contain; background: var(--sheet); border-left: 1px solid var(--rule); padding: 1rem 1.125rem 2rem; }
+  .sit__p > h2 { font-size: 1.5rem; margin-bottom: .875rem; }
+  :root[data-plin] .toasts { inset-block-end: 1.25rem; }
+}
+
+/* fișa tipărită */
+@media screen { .tipar { display: none; } }
+@media print {
+  @page { size: A4 landscape; margin: 9mm; }
+  :root[data-tipar] .shell, :root[data-tipar] dialog, :root[data-tipar] .skip { display: none !important; }
+  :root[data-tipar], :root[data-tipar] body { background: #fff; color: #000; font-size: 9.5pt; }
+  .tipar header { display: flex; justify-content: space-between; align-items: baseline; border-bottom: 2pt solid #000; margin-bottom: 3mm; }
+  .tipar h1 { font: 800 19pt/1.1 var(--cond); }
+  .tipar h2 { font: 800 11pt/1.2 var(--cond); margin: 3mm 0 1mm; }
+  .tipar__g { display: grid; grid-template-columns: 1.55fr 1fr; gap: 5mm; }
+  .tipar img { display: block; max-width: 100%; max-height: 138mm; border: .5pt solid #000; }
+  .tipar__l { display: flex; flex-wrap: wrap; gap: 1mm 4mm; margin-top: 2mm; font-size: 8.5pt; }
+  .tipar__l li { display: flex; align-items: center; gap: 1mm; }
+  .tipar .semn { width: 5mm; height: 5mm; background: none !important; }
+  .tipar .semn--v { width: 9mm; height: 4mm; }
+  .tipar table { width: 100%; border-collapse: collapse; }
+  .tipar th, .tipar td { text-align: left; vertical-align: top; padding: .8mm 1mm; border-bottom: .3pt solid #888; }
+  .tipar th { width: 28mm; font-weight: 600; }
+  .tipar__m { white-space: pre-wrap; }
+  .tipar ul:not(.tipar__l) { padding-left: 4mm; list-style: disc; }
+}
