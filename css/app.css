@@ -90,6 +90,7 @@ button:disabled { cursor: not-allowed; }
 .ic { width: 1.5em; height: 1.5em; flex: none; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
 
 /* ---------- schelet ---------- */
+h1[tabindex="-1"]:focus { outline: none; }
 .skip { position: fixed; inset: .5rem auto auto .5rem; z-index: 90; padding: .75rem 1rem; background: var(--ink); color: var(--sheet); transform: translateY(-200%); }
 .skip:focus { transform: none; }
 .shell { min-height: 100dvh; display: grid; grid-template: "top" auto "main" 1fr / minmax(0, 1fr); }
