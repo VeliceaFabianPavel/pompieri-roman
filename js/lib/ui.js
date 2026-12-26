@@ -2,7 +2,10 @@ import { html, put, $, icon } from './dom.js';
 
 export function toast(msg, act) {
   let box = $('.toasts'); if (!box) { box = document.createElement('div'); box.className = 'toasts'; box.setAttribute('role', 'status'); document.body.append(box); }
-  const t = document.createElement('div'); t.className = 'toast'; put(t, html`<span>${msg}</span>${act && html`<button type="button">${act[0]}</button>`}`);
+  // același mesaj nu se adună, iar pe ecran stau cel mult două
+  for (const x of [...box.children]) if (x.dataset.t === msg) x.remove();
+  while (box.children.length > 1) box.firstElementChild.remove();
+  const t = document.createElement('div'); t.className = 'toast'; t.dataset.t = msg; put(t, html`<span>${msg}</span>${act && html`<button type="button">${act[0]}</button>`}`);
   if (act) $('button', t).onclick = () => { act[1](); t.remove(); };
   box.append(t); setTimeout(() => t.remove(), act ? 7000 : 3600);
 }

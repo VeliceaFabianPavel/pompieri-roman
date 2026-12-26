@@ -65,7 +65,7 @@ export const NODURI = [
     folos: 'Unește două corzi pentru un rapel lung. Nodul stă deasupra corzilor, deci trece mai ușor peste muchii când le recuperezi.',
     pasi: ['Ține cele două corzi lipite, cu capetele în aceeași parte.', 'Fă o buclă cu ambele corzi deodată, ca la un nod simplu.', 'Trece ambele capete prin buclă.', 'Strânge pe rând fiecare din cele patru fire.'],
     verifica: ['Corzile merg paralel prin tot nodul.', 'Capetele au cel puțin 30 cm după strângere.', 'Toate cele patru fire sunt strânse pe rând.'],
-    gresit: 'Nu îl înlocui cu nodul în opt legat la fel: se rostogolește mult mai ușor când este tras în lateral.',
+    gresit: 'Nu îl înlocui cu nodul în opt legat la fel: tras în lateral se poate rostogoli până iese de pe capete, mai ales dacă nu e strâns bine.',
     cam: [[.25, .1, 52, [0, 1, 0]], [.3, .12, 30, [0, 6.5, 0]]] },
   { id: 'lacatus', g: 'prindere', t: 'Nodul lăcătușului', alt: 'cap de ciocârlie, girth hitch', scurt: 'Prinzi o chingă fără capăt liber',
     folos: 'Fixezi o buclă de chingă sau de cordelină pe un copac, pe un stâlp sau pe inelul hamului, fără să ai un capăt liber.',

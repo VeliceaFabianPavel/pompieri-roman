@@ -40,6 +40,9 @@ export class Harta {
   constructor(el, { c, z, tema, baza }) {
     this.g = window.maplibregl; this.tema = tema; this.baza = baza; this.sel = null; this.obj = []; this.mod = 'nav'; this.on = {}; this.trei = false; this.vant = { d: 0, s: 0 }; this.img = {}; this.poze = new Map();
     this.map = new this.g.Map({ container: el, style: stil(tema, baza), center: c, zoom: z, maxZoom: 21.5, minZoom: 5, maxPitch: 75, attributionControl: false, dragRotate: false, pitchWithRotate: false, touchPitch: false, fadeDuration: 120, preserveDrawingBuffer: false, locale: { 'AttributionControl.ToggleAttribution': 'Sursele hărții', 'Map.Title': 'Hartă' }, clickTolerance: 6 });
+    // biblioteca sare peste prima schimbare de mărime, iar pe telefon harta rămânea mai scurtă decât locul ei
+    const masoara = () => { const p = this.map.getCanvas(); if (el.clientWidth && (Math.abs(el.clientWidth - p.clientWidth) > 1 || Math.abs(el.clientHeight - p.clientHeight) > 1)) this.map.resize(); };
+    this.ochi = new ResizeObserver(() => requestAnimationFrame(() => { if (this.ochi) masoara(); })); this.ochi.observe(el);
     this.map.touchZoomRotate.disableRotation(); this.map.addControl(new this.g.AttributionControl({ compact: true }), 'bottom-left'); this.map.addControl(new this.g.ScaleControl({ maxWidth: 110 }), 'bottom-left');
     this.gata = new Promise(ok => { const go = () => { if (this.are) return; this.are = true; this.straturi(); this.gesturi(); ok(); }; if (this.map.isStyleLoaded()) go(); else { this.map.once('styledata', go); } });
     this.map.on('moveend', () => this.sol()); this.map.on('data', e => { if (e.sourceId === 'relief' && e.tile && !this.map.isMoving()) this.sol(); });
@@ -162,5 +165,5 @@ export class Harta {
     return { ...o, ...(o.c ? { c: mut(o.c) } : {}), ...(o.pt ? { pt: o.pt.map(mut) } : {}) };
   }
   poza(q = .9) { return new Promise(ok => { this.map.once('render', () => { this.map.getCanvas().toBlob(b => ok(b), 'image/jpeg', q); }); this.map.triggerRepaint(); }); }
-  inchide() { this.map.remove(); }
+  inchide() { this.ochi.disconnect(); this.ochi = null; this.map.remove(); }
 }

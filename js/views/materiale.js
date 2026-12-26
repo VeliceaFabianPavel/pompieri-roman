@@ -50,6 +50,8 @@ export default function (el, ctx) {
     const alege = i => { sel = i === sel ? -1 : i; $$('[data-p]', el).forEach((b, j) => b.setAttribute('aria-pressed', j === sel ? 'true' : 'false')); pini.forEach((p, j) => p.el.classList.toggle('is-ales', j === sel)); if (!O) return; O.alege(sel); cadru(O.k, sel); const l = $('.nod__l', el), b = $(`[data-p="${sel}"]`, el); if (b && l.scrollWidth > l.clientWidth + 4) l.scrollTo({ left: b.parentElement.offsetLeft - 16, behavior: calm() ? 'auto' : 'smooth' }); };
     const vezi = v => pini.forEach(p => { p.viz = v; }); const piesa = e => { const h = pl.loveste(e, O.g).find(x => x.object.isMesh && O.g[x.object.userData.i]?.visible); return h ? h.object.userData.i : -1; };
 
+    const laScena = x => { const c = $('#pl', el), a = c.getBoundingClientRect(), b = x.getBoundingClientRect(), como = { behavior: calm() ? 'auto' : 'smooth' }; if (a.right <= b.left + 1) x.scrollIntoView({ block: 'nearest', ...como }); else if (a.top < 56 || b.bottom > innerHeight - 64) c.scrollIntoView({ block: 'start', ...como }); };
+
     /* demonstrația */
     const demoOff = () => { if (!D) return; pl.anim(null); D.f.off?.(); D.G.traverse(x => { x.geometry?.dispose(); [x.material].flat().forEach(y => y?.dispose?.()); x.dispose?.(); }); D.G.removeFromParent(); O.g.forEach(g => { g.visible = true; }); D = null; O.repaus(); O.desfa(0); };
     const demo = async () => {
@@ -57,12 +59,12 @@ export default function (el, ctx) {
       const v = d.v; pl.du(v ? { az: v.az, inc: v.inc, tinta: v.c, dist: O.dist(v.R) } : { tinta: O.C0.toArray(), dist: O.dist(O.R0) }, 700); const s = $('.demo__s', el), r = $('#demo input', el), b = $('[data-merge]', el); let txt = '', stare = ''; but();
       const arata = () => { const x = d.txt.findLast(q => q[0] <= D.t)[1]; if (x !== txt) s.textContent = txt = x; const st = D.merge ? 'pause' : D.t >= 1 ? 'nou' : 'play'; if (st !== stare) { stare = st; put(b, icon(st === 'pause' ? 'player-pause' : st === 'nou' ? 'refresh' : 'player-play')); } };
       const pas = dt => { if (!D) return false; if (D.merge) { D.t = Math.min(1, D.t + dt / d.s); r.value = D.t * 1000; if (D.t >= 1) D.merge = false; } D.f(D.t, dt); arata(); };
-      r.oninput = () => { D.merge = false; D.t = r.value / 1000; arata(); }; b.onclick = () => { if (D.t >= 1) D.t = 0; D.merge = !D.merge; arata(); }; D.pas = pas; pas(0); pl.anim(pas); s.scrollIntoView?.({ block: 'nearest' });
+      r.oninput = () => { D.merge = false; D.t = r.value / 1000; arata(); }; b.onclick = () => { if (D.t >= 1) D.t = 0; D.merge = !D.merge; arata(); }; D.pas = pas; pas(0); pl.anim(pas); laScena($('#demo', el));
     };
     const alegeOff = () => { if (sel >= 0) alege(sel); };
 
     /* arată piesele */
-    const start = () => { demoOff(); alegeOff(); vezi(false); joc = { l: shuffle(m.piese.map((_, i) => i)), i: 0, g: 0, bun: 0 }; if (O.k < .5) desfa(1); but(); intreb(); $('#joc', el).scrollIntoView({ block: 'nearest', behavior: 'smooth' }); };
+    const start = () => { demoOff(); alegeOff(); vezi(false); joc = { l: shuffle(m.piese.map((_, i) => i)), i: 0, g: 0, bun: 0 }; if (O.k < .5) desfa(1); but(); intreb(); laScena($('#joc', el)); };
     const intreb = () => { const j = $('#joc', el); if (joc.i >= joc.l.length) { put(j, html`<p class="demo__s"><b>${joc.bun} din ${joc.l.length} din prima.</b> ${joc.bun === joc.l.length ? 'Le știi pe toate.' : 'Mai uită-te o dată la piesele greșite.'}</p><button type="button" class="btn btn--line" data-joc>${icon('refresh')}Încă o dată</button>`); good(); return; } joc.g = 0; put(j, html`<p class="demo__s"><span class="muted">${joc.i + 1} din ${joc.l.length}</span><br>Atinge pe model: <b>${m.piese[joc.l[joc.i]][0]}</b></p>`); };
     const atins = e => { const i = piesa(e); if (!joc || joc.i >= joc.l.length || joc.pauza) { if (!D && !joc && mare) { if (i >= 0) alege(i); else alegeOff(); } return; } if (i < 0) return; if (i === joc.l[joc.i]) { if (!joc.g) joc.bun++; joc.i++; good(); O.alege(i); joc.pauza = true; setTimeout(() => { if (!viu || !joc) return; joc.pauza = false; O.alege(-1); intreb(); }, 850); } else { joc.g++; bad(); toast(`Aceea este: ${m.piese[i][0]}`); } };
     const jocOff = () => { joc = null; O.alege(-1); };
