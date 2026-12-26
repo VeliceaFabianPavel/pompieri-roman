@@ -134,7 +134,7 @@ export const INTREBARI = {
     ['Ce nod face o buclă la mijlocul corzii, care ține tras din trei direcții?', 'Fluturele alpin', ['Cabestanul', 'Klemheistul', 'Nodul de conexiune'], 'Bun și ca să izolezi o porțiune deteriorată de coardă.', 'noduri/fluture'],
     ['Ce nod îți lasă lungimea reglabilă fără să scoți coarda din carabinieră?', 'Cabestanul', ['Bucla în opt', 'Bulina', 'Prusikul'], 'Tragi de o parte sau de alta și rămâne unde l-ai lăsat.', 'noduri/cabestan'],
     ['Cum recunoști un cabestan făcut corect?', 'O diagonală peste două spire paralele', ['Un opt clar', 'Trei spire de fiecare parte', 'Două urechi egale'], 'Dacă cele două capete ies pe sub aceeași diagonală, este bun.', 'noduri/cabestan'],
-    ['Cât de lungi lași capetele la nodul de conexiune pentru rapel?', 'Cel puțin 20–30 cm', ['5 cm', '10 cm', 'Nu contează'], 'Sub sarcină, nodul se poate rostogoli și consumă din capete.', 'noduri/conexiune'],
+    ['Cât de lungi lași capetele la nodul de conexiune pentru rapel?', 'Cel puțin 30 cm', ['5 cm', '10 cm', 'Nu contează'], 'Se măsoară după strângere. Sub sarcină, nodul se poate rostogoli și consumă din capete.', 'noduri/conexiune'],
     ['Cum trebuie să fie cordelina de Prusik față de coardă?', 'Mai subțire, cu circa 3 mm', ['La fel de groasă', 'Mai groasă', 'Mai subțire, cu 1 mm'], 'Dacă diferența este prea mică, nodul nu mai blochează.', 'noduri/prusik'],
     ['Ce nod prinde o chingă de un copac sau de inelul hamului, fără capăt liber?', 'Nodul lăcătușului', ['Semi-cabestanul', 'Bucla în opt', 'Klemheistul'], 'Se trece bucla prin ea însăși. Micșorează rezistența chingii, deci nu îl suprasolicita.', 'noduri/lacatus'],
   ],

@@ -44,11 +44,12 @@
 /* coperțile ghidurilor */
 .covers { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(46%, 11rem), 1fr)); gap: .75rem; }
 .cover { background: var(--tone); color: var(--on); border-radius: var(--r); padding: .875rem .875rem 1rem; min-height: 11rem; display: flex; flex-direction: column; justify-content: flex-end; text-decoration: none; gap: .25rem; overflow: hidden; }
-:root[data-theme=noapte] .cover[data-tone=ink], :root[data-theme=noapte] .band:not([data-tone]), :root[data-theme=noapte] [data-tone=ink] > .band { background: #2a363d; color: #fff; }
+:root[data-theme=noapte] .cover[data-tone=ink], :root[data-theme=noapte] .band:not([data-tone]), :root[data-theme=noapte] [data-tone=ink] > .band { background: #2a363d; color: #fff; --bk: #2a363d; }
 .cover b { font: 800 1.375rem/1.05 var(--cond); }
 .cover span { line-height: 1.3; }
 .cover .desen { margin: auto auto auto -.125rem; width: min(100%, 9.5rem); height: auto; flex: 0 1 auto; padding-bottom: .5rem; }
 .desen { fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+.desen .fo { stroke-width: 12; stroke-linecap: butt; } .desen .fi { stroke: var(--bk, var(--tone)); stroke-width: 7.6; }
 .cover:hover b { text-decoration: underline; text-underline-offset: .15em; }
 .covers--txt { grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr)); }
 @media (max-width: 39.99em) { .covers--txt .cover { min-height: 0; display: grid; grid-template-columns: 6.5rem minmax(0, 1fr); column-gap: 1rem; align-content: center; } .covers--txt .cover .desen { grid-row: 1 / 3; padding: 0; margin: 0; } .covers--txt .cover b { align-self: end; } }
@@ -479,3 +480,63 @@
 .poze span { display: block; padding: .625rem .875rem .75rem; line-height: 1.35; color: var(--ink-2); }
 .poze b { display: block; color: var(--ink); font-size: 1.125rem; }
 .poza { width: 100%; max-height: 60dvh; object-fit: contain; background: var(--sunk); border-radius: var(--r); }
+
+/* ---------- platoul 3D ---------- */
+.pl { position: relative; overflow: hidden; }
+.pl__c { position: absolute; inset: 0; width: 100% !important; height: 100% !important; cursor: grab; outline-offset: -4px; user-select: none; -webkit-user-select: none; }
+.pl__c:active { cursor: grabbing; }
+.pl__e { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
+.pl__t { position: absolute; left: 0; top: 0; padding: .125rem .5rem; border-radius: 3px; background: var(--ink); color: var(--sheet); font-weight: 700; white-space: nowrap; will-change: transform; }
+button.pl__t { pointer-events: auto; border: 0; min-height: 2.25rem; }
+.pl__b { position: absolute; right: .5rem; bottom: .5rem; display: grid; gap: .25rem; }
+.pl__b .iconbtn { background: var(--sheet); border: 1.5px solid var(--edge); width: 2.75rem; height: 2.75rem; }
+.pl__f { position: absolute; left: 0; right: 0; bottom: .75rem; text-align: center; color: var(--ink-2); pointer-events: none; }
+.pl__fara { display: grid; place-items: center; align-content: center; gap: .5rem; height: 100%; padding: 2rem; text-align: center; color: var(--ink-2); }
+
+/* ---------- noduri ---------- */
+.nodgr { display: grid; gap: 1.5rem; }
+.noduri { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(46%, 11.5rem), 1fr)); gap: .75rem; margin-top: .625rem; }
+.noduri a { display: grid; grid-template-rows: auto 1fr; height: 100%; background: var(--sheet); border: 1px solid var(--rule); border-radius: var(--r); overflow: hidden; text-decoration: none; }
+.noduri a:hover b { text-decoration: underline; text-underline-offset: .15em; }
+.noduri__s { aspect-ratio: 1.15; background: var(--sunk); display: grid; place-items: center; overflow: hidden; }
+.noduri a > span:last-child { padding: .625rem .75rem .75rem; }
+.noduri b { display: block; font-size: 1.125rem; line-height: 1.2; }
+.noduri b + span { display: block; color: var(--ink-2); line-height: 1.3; margin-top: .1875rem; }
+@media (min-width: 60em) { .nodgr { grid-template-columns: repeat(3, minmax(0, 1fr)); } .nodgr > :first-child { grid-column: 1 / -1; } .nodgr > :first-child .noduri { grid-template-columns: repeat(5, minmax(0, 1fr)); } .noduri { grid-template-columns: 1fr 1fr; } }
+.schita { width: 100%; height: 100%; fill: none; stroke-linejoin: round; }
+.schita .o { stroke: var(--ink); } .schita .i { stroke: var(--sheet); stroke-linecap: round; } .schita .i2 { stroke: #8cbdf0; } .schita .s { stroke: var(--edge); stroke-linecap: round; }
+.nod { display: grid; }
+.nod__h { padding: .5rem var(--pad) .625rem; background: var(--sheet); border-bottom: 1px solid var(--rule); }
+.nod__h h1 { font-size: 2rem; } .nod__h .textbtn { display: none; }
+.nod__p { background: var(--sunk); border-bottom: 1px solid var(--rule); position: relative; }
+.nod__c { height: min(43dvh, 25rem); }
+.nod__leg { position: absolute; left: .75rem; top: .625rem; display: grid; grid-template-columns: auto auto; justify-content: start; align-items: center; gap: .125rem .5rem; font-size: .9375rem; line-height: 1.3; pointer-events: none; }
+.nod__leg i { width: 1.125rem; height: .5rem; border-radius: .25rem; background: #a9bac6; border: 1px solid #5d6a73; } .nod__leg i:first-child { background: #f0471b; border-color: #a52b0b; }
+.nod__t { display: grid; gap: 1.25rem; padding: 0 var(--pad) 1rem; min-width: 0; }
+.nod__f { font-size: 1.125rem; }
+.nod__pas { order: -1; margin-inline: calc(var(--pad) * -1); background: var(--sheet); border-bottom: 1px solid var(--rule); padding: .75rem 0 .875rem; min-width: 0; }
+.nod__l { display: flex; gap: .625rem; overflow-x: auto; scroll-snap-type: x proximity; scrollbar-width: none; padding: 0 var(--pad); position: relative; }
+.nod__l::-webkit-scrollbar { display: none; }
+.nod__l li { flex: 0 0 min(84%, 24rem); scroll-snap-align: center; }
+.nod__l button { width: 100%; height: 100%; min-height: 4.25rem; display: flex; gap: .75rem; align-items: flex-start; text-align: left; background: var(--sunk); border: 1.5px solid transparent; border-radius: var(--r); padding: .625rem .75rem; line-height: 1.35; font-size: 1.125rem; }
+.nod__l b { flex: none; width: 1.875rem; height: 1.875rem; border-radius: 3px; display: grid; place-items: center; background: var(--sheet); border: 1.5px solid var(--edge); font: 800 1.125rem/1 var(--cond); }
+.nod__l [aria-current=step] { background: var(--sheet); border-color: var(--ink); }
+.nod__l [aria-current=step] b, .nod__l .is-gata b { background: var(--ink); border-color: var(--ink); color: var(--sheet); }
+.nod__b { display: grid; grid-template-columns: 3.75rem 1fr 3.75rem; gap: .5rem; padding: .75rem var(--pad) 0; }
+.nod__b .btn--line { padding-inline: .5rem; } .nod__b .btn--line .ic { margin: 0; } .nod__b [data-tot] span { display: none; }
+.ver { display: grid; gap: .5rem; margin-top: .625rem; }
+.ver li { display: grid; grid-template-columns: auto 1fr; gap: .625rem; }
+.ver .ic { color: var(--med-t); stroke-width: 2.6; }
+.nod__x p { margin: .375rem 0 .75rem; } .nod__x .num { min-width: 5ch; text-align: left; }
+.nod__u { background: var(--sheet); border: 1px solid var(--rule); border-radius: var(--r); }
+@media (min-width: 60em) {
+  .nod { grid-template: "p h" auto "p t" 1fr / minmax(0, 1.25fr) minmax(24rem, 1fr); }
+  .nod__h { grid-area: h; padding: 1rem var(--pad) 0; background: none; border: 0; } .nod__h h1 { font-size: clamp(2.125rem, 1.6rem + 2.6vw, 3.5rem); } .nod__h .textbtn { display: inline-flex; }
+  .nod__p { grid-area: p; position: sticky; top: 0; align-self: start; border: 0; border-right: 1px solid var(--rule); }
+  .nod__c { height: 100dvh; } .nod__leg { left: 1.25rem; top: 1rem; font-size: 1.0625rem; }
+  .nod__t { grid-area: t; padding: .5rem var(--pad) 3rem; gap: 1.5rem; }
+  .nod__pas { order: 0; margin: 0; background: none; border: 0; padding: 0; }
+  .nod__l { display: grid; padding: 0; overflow: visible; }
+  .nod__b { padding-inline: 0; grid-template-columns: 3.75rem 1fr auto; } .nod__b [data-tot] { padding-inline: 1rem; } .nod__b [data-tot] span { display: inline; }
+}
+@media (max-width: 59.99em) and (orientation: landscape) and (max-height: 32em) { .nod { grid-template: "p h" auto "p t" 1fr / 1fr 1fr; } .nod__h { grid-area: h; } .nod__t { grid-area: t; } .nod__p { grid-area: p; position: sticky; top: calc(var(--bar) + env(safe-area-inset-top)); align-self: start; } .nod__c { height: calc(100dvh - var(--bar) - var(--nav)); } }

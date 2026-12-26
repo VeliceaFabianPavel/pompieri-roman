@@ -8,7 +8,7 @@ const R = fileURLToPath(new URL('..', import.meta.url)), DIRS = ['css', 'js', 'd
 const walk = d => readdirSync(d, { withFileTypes: true }).flatMap(e => (e.isDirectory() ? walk(join(d, e.name)) : [join(d, e.name)]));
 const files = ['index.html', 'manifest.webmanifest', ...DIRS.flatMap(d => { try { return walk(join(R, d)).map(f => relative(R, f).replaceAll('\\', '/')); } catch { return []; } })].filter(f => !/\.(txt|md|map)$/.test(f) && !/og\.png$/.test(f)).sort();
 // ce trebuie să meargă din prima clipă: scheletul, uneltele de intervenție, substanțele
-const FIRST = /^(index\.html|manifest|css\/(app|pagini)|fonts\/|icons\/(sprite|icon\.svg)|data\/|js\/(app|pages)|js\/lib\/(?!trei|scena|sitac)|js\/views\/(acasa|grupa|cauta|setari|adr|bleve|arac|rcp|pacient|triaj|apa|agent|jurnal|despre))/;
+const FIRST = /^(index\.html|manifest|css\/(app|pagini)|fonts\/|icons\/(sprite|icon\.svg)|data\/(adr|erg)|js\/(app|pages)|js\/lib\/(?!trei|scena|sitac|modele|platou|coarda|nod3d|schita|piese3d|sim)|js\/views\/(acasa|grupa|cauta|setari|adr|bleve|arac|rcp|pacient|triaj|apa|agent|jurnal|despre))/;
 const h = createHash('sha256'); files.forEach(f => h.update(f).update(readFileSync(join(R, f))));
 const v = h.digest('hex').slice(0, 10), p = join(R, 'sw.js');
 let s = readFileSync(p, 'utf8');
