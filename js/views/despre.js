@@ -1,0 +1,16 @@
+import { html, put } from '../lib/dom.js';
+export default function (el) {
+  put(el, html`<header class="band band--slim"><div><h1>Despre și surse</h1></div></header><div class="wrap wrap--read">
+  <section class="sheet"><h2>Ce este</h2><p>Un ghid de lucru și de învățat pentru pompieri, făcut să meargă pe orice telefon, tabletă sau calculator, și fără internet. Pornește de la ideile și funcțiile din <a href="https://ghid.pythonanywhere.com/" rel="noopener">ghidul original</a>, refăcute de la zero.</p><p><b>Nu este un document oficial.</b> Ordinul comandantului, regulamentele IGSU, protocoalele medicale în vigoare și instrucțiunile producătorului au prioritate de fiecare dată.</p></section>
+  <section class="sheet"><h2>De unde vin datele</h2><ul class="dots">
+    <li>Substanțe: <a href="https://www.arr.ro/files/transport/transport%20marfa/ADR2023/ADR%202023%20-%20vol%20I.pdf" rel="noopener">ADR 2023, volumul I</a>, publicat de Autoritatea Rutieră Română. Pozițiile noi din ADR 2025 au denumiri traduse de noi.</li>
+    <li>Distanțe și ghiduri de intervenție: <a href="https://rosap.ntl.bts.gov/view/dot/74109" rel="noopener">Emergency Response Guidebook 2024</a> (SUA, Canada, Mexic). Traducerea în română este neoficială.</li>
+    <li>Resuscitare și prim ajutor: <a href="https://www.erc.edu/science-research/" rel="noopener">ghidurile Consiliului European de Resuscitare, 2025</a>, și cele ale <a href="https://www.resus.org.uk/library/2025-resuscitation-guidelines" rel="noopener">Resuscitation Council UK</a>.</li>
+    <li>Răcirea arsurilor: <a href="https://www.nhs.uk/conditions/burns-and-scalds/treatment/" rel="noopener">NHS</a>.</li>
+    <li>Clasa L pentru baterii: <a href="https://www.exponent.com/article/iso-3941-adds-class-l-li-ion-battery-fire-safety" rel="noopener">ISO 3941:2026</a>.</li>
+    <li>Distanțe la instalații electrice: recomandările din DIN VDE 0132, prin <a href="https://www.forum-verlag.com/blog-es/din-vde-0132-abstaende-brandbekaempfung" rel="noopener">Forum Verlag</a> și DGUV.</li>
+    <li>Airbaguri: <a href="https://www.firerescue1.com/firefighter-tips/articles/the-51020-rule-for-undeployed-airbags-pyt1Lp4DA1GYUYna/" rel="noopener">regula 5-10-20 inchi</a>.</li>
+    <li>Spume fără PFAS: <a href="https://eur-lex.europa.eu/eli/reg/2025/1988/oj/eng" rel="noopener">Regulamentul (UE) 2025/1988</a>.</li></ul></section>
+  <section class="sheet"><h2>Hărți și programe</h2><ul class="dots"><li>Harta: <a href="https://openfreemap.org" rel="noopener">OpenFreeMap</a>, <a href="https://www.openstreetmap.org/copyright" rel="noopener">© contribuitorii OpenStreetMap</a>, <a href="https://openmaptiles.org" rel="noopener">OpenMapTiles</a>. Satelit: Esri, Maxar, Earthstar Geographics. Relief: Mapzen, AWS Terrain Tiles.</li><li>Vremea: <a href="https://open-meteo.com" rel="noopener">Open-Meteo</a>.</li><li>Programe libere: MapLibre GL JS, three.js, iconițele Tabler, literele Sofia Sans.</li></ul></section>
+  <section class="sheet"><h2>Datele tale</h2><p>Tot ce scrii rămâne pe dispozitivul tău. Site-ul nu are conturi, reclame sau urmărire. Când deschizi harta, browserul cere imagini de la serviciile de mai sus, deci ele văd zona pe care o privești.</p></section></div>`);
+}
