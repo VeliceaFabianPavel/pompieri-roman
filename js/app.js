@@ -45,7 +45,7 @@ async function route() {
   cleanup = null; $$('dialog[open]').forEach(d => d.close());
   main.className = 'main'; main.dataset.view = page?.id || first; delete main.dataset.tone; if (page) main.dataset.tone = page.tone;
   document.title = (page ? page.t + ' · ' : GROUPS[first] ? GROUPS[first].t + ' · ' : '') + 'Ghidul pompierului';
-  $('#title').textContent = page?.t || GROUPS[first]?.t || { cauta: 'Caută', setari: 'Setări', despre: 'Despre și surse' }[first] || '';
+  $('#title').textContent = page?.ts || page?.t || GROUPS[first]?.t || { cauta: 'Caută', setari: 'Setări', despre: 'Despre și surse' }[first] || '';
   $('.top').classList.toggle('is-home', !path); $('#brand').hidden = Boolean(path); $('#title').hidden = !path; $('#back').hidden = !path;
   $('#back').href = '#/' + (page ? (path !== page.id ? page.id : page.g) : '');
   mark(page, first);

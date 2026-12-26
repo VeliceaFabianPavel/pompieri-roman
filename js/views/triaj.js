@@ -50,7 +50,8 @@ function unealta(el) {
 }
 
 /* ---------- exercițiu: afli doar ce verifici, iar fiecare verificare costă secunde ---------- */
-const POV = ['Bărbat, circa 40 de ani, sprijinit de roată.', 'Femeie, circa 30 de ani, întinsă lângă trotuar.', 'Tânăr, circa 20 de ani, cu fractură deschisă la gambă.', 'Femeie, circa 60 de ani, cu fața plină de sânge.', 'Bărbat în vârstă, pe scaunul din spate.', 'Adolescentă, plânge și se ține de braț.', 'Șoferul, prins între scaun și volan, acum eliberat.', 'Bărbat, circa 50 de ani, palid și transpirat.', 'Femeie, circa 25 de ani, se plimbă confuză printre mașini.', 'Bărbat, circa 35 de ani, cu burta lovită.', 'Pasager găsit la 10 metri de mașină.', 'Femeie, circa 45 de ani, tușește după fum.', 'Bărbat, circa 28 de ani, strigă de durere.', 'Persoană fără acte, cu haine arse.'];
+const POV = ['Bărbat, circa 40 de ani, căzut lângă roată.', 'Femeie, circa 30 de ani, întinsă lângă trotuar.', 'Tânăr, circa 20 de ani, cu fractură deschisă la gambă.', 'Femeie, circa 60 de ani, cu fața plină de sânge.', 'Bărbat în vârstă, pe scaunul din spate.', 'Șoferul, scos din mașină și întins pe asfalt.', 'Bărbat, circa 50 de ani, palid și transpirat.', 'Bărbat, circa 35 de ani, lovit la abdomen.', 'Pasager găsit la 10 metri de mașină.', 'Femeie, circa 45 de ani, scoasă din fum.', 'Persoană fără acte, cu haine arse.', 'Tânără, circa 18 ani, cu o plagă la coapsă.'];
+const MERG = ['Femeie, circa 25 de ani, se plimbă printre mașini.', 'Adolescent, stă în picioare și se ține de braț.', 'Bărbat, circa 45 de ani, vine spre tine și cere ajutor.', 'Femeie, circa 60 de ani, așezată pe bordură.'];
 const VER = [['mers', 'Poate merge?', 2], ['resp', 'Respiră?', 4], ['cale', 'Eliberez calea aeriană', 6], ['frecv', 'Număr respirațiile', 15], ['puls', 'Puls la încheietură', 5], ['ment', 'Comandă simplă', 4]];
 function victima(cod) {
   const r = (a, b) => a + Math.floor(Math.random() * (b - a + 1)), v = { mers: false, resp: true, cale: null, f: r(12, 28), puls: true, ment: true };
@@ -63,7 +64,7 @@ const cod = v => (v.mers ? ['verde', 'poate merge'] : !v.resp ? (v.cale ? ['rosu
 const NEED = v => (v.mers ? ['mers'] : !v.resp ? ['mers', 'resp', 'cale'] : v.f > 30 ? ['mers', 'resp', 'frecv'] : !v.puls ? ['mers', 'resp', 'frecv', 'puls'] : ['mers', 'resp', 'frecv', 'puls', 'ment']);
 function exercitiu(el) {
   let L, i, T, ok, seen, rez;
-  const start = () => { const c = shuffle(['rosu', 'rosu', 'rosu', 'galben', 'galben', 'galben', 'verde', 'verde', 'negru', Math.random() < .5 ? 'rosu' : 'galben']), p = shuffle(POV); L = c.map((x, k) => ({ p: p[k], v: victima(x) })); i = T = ok = 0; rez = []; next(); };
+  const start = () => { const c = shuffle(['rosu', 'rosu', 'rosu', 'galben', 'galben', 'galben', 'verde', 'verde', 'negru', Math.random() < .5 ? 'rosu' : 'galben']), p = shuffle(POV), m = shuffle(MERG); L = c.map((x, k) => ({ p: x === 'verde' ? m.pop() : p[k], v: victima(x) })); i = T = ok = 0; rez = []; next(); };
   const intro = () => { const r = store.get('rec-triaj'); put(el, html`<header class="band"><div><h1>Exercițiu de triaj</h1><p>Zece victime. Afli doar ce verifici, iar fiecare verificare costă timp. Pune codul corect fără verificări în plus.</p></div></header><div class="wrap wrap--read">${r != null && html`<p>Cel mai bun rezultat: <b>${r} din 10</b></p>`}<div class="btnrow"><button type="button" class="btn btn--tone btn--big" data-go>${icon('player-play')}Începe</button><a class="btn btn--line btn--big" href="#/triaj">Vezi întâi algoritmul</a></div></div>`); };
   const next = () => { if (i >= L.length) return end(); seen = []; draw(); };
   const draw = (fin) => {
