@@ -25,7 +25,7 @@ export function platou(el, o = {}) {
     if (misc) { const k = Math.min(1, Math.max(0, (t - misc.t) / misc.d)), q = k * k * (3 - 2 * k); for (const a of ['az', 'inc', 'dist']) v[a] = misc.a[a] + (misc.b[a] - misc.a[a]) * q; tinta.fromArray(misc.a.tinta.map((x, i) => x + (misc.b.tinta[i] - x) * q)); if (k < 1) mai = true; else misc = null; }
     if (viteza && !tras.size) { v.az += viteza * dt; viteza *= Math.exp(-dt * 5); if (Math.abs(viteza) < .02) viteza = 0; else mai = true; }
     if (bucla && bucla(dt, t) !== false) mai = true; else bucla = null;
-    aseaza(); inainte.forEach(f => f()); r.render(scena, camera);
+    aseaza(); inainte.forEach(f => f()); r.render(scena, camera); v.dupa?.();
     for (const e of etichete) { P.copy(typeof e.p === 'function' ? e.p() : e.p).project(camera); const bun = e.viz && P.z < 1 && Math.abs(P.x) < 1.02 && Math.abs(P.y) < 1.02; e.el.hidden = !bun; if (bun) e.el.style.transform = `translate(${((P.x + 1) / 2 * W).toFixed(1)}px,${((1 - P.y) / 2 * H).toFixed(1)}px) translate(${e.ax},${e.ay})`; }
     if (mai) cere(); else deseneaza.t = 0;
   };
