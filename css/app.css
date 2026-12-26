@@ -142,6 +142,7 @@ button:disabled { cursor: not-allowed; }
 .wrap { padding: 1.25rem var(--pad); max-width: 80rem; }
 .wrap > * + * { margin-top: 1.5rem; }
 .wrap--read { max-width: 60rem; }
+.wrap > .sr + * { margin-top: 0; }
 .band { background: var(--tone, var(--ink)); color: var(--on, var(--sheet)); padding: 1.25rem var(--pad) 1.375rem; display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: end; gap: .5rem 2rem; overflow: hidden; }
 .band p { max-width: 58ch; font-size: 1.125rem; line-height: 1.4; margin-top: .5rem; }
 .band__art { display: none; }
@@ -260,8 +261,8 @@ input[type=range]::-moz-range-thumb { width: 1.5rem; height: 1.5rem; border-radi
 .note--info > .ic { color: var(--ink-2); }
 .note--ok { background: var(--med-w); }
 .note--ok > .ic { color: var(--med-t); }
-.vals { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 8.5rem), 1fr)); gap: 1px; background: var(--rule); border: 1px solid var(--rule); border-radius: var(--r); overflow: hidden; }
-.val { background: var(--sheet); padding: .6875rem .8125rem .75rem; min-width: 0; }
+.vals { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 8.5rem), 1fr)); gap: 1px; background: var(--sheet); border: 1px solid var(--rule); border-radius: var(--r); overflow: hidden; }
+.val { background: var(--sheet); box-shadow: 0 0 0 1px var(--rule); padding: .6875rem .8125rem .75rem; min-width: 0; }
 .val dt, .val > span { display: block; color: var(--ink-2); font-size: 1rem; line-height: 1.25; }
 .val dd, .val > b { display: block; font: 800 1.875rem/1.05 var(--cond); font-variant-numeric: tabular-nums; margin-top: .1875rem; }
 .val dd small, .val > b small { font: 600 1.0625rem/1 var(--sans); }
