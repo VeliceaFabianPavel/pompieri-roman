@@ -4,11 +4,9 @@ import { shuffle } from '../lib/fmt.js';
 import { good, bad } from '../lib/sound.js';
 import { toast } from '../lib/ui.js';
 import { MATERIALE, ACCESORII, GRUPE_M } from '../content/materiale.js';
+import { poza, unde, numeZona } from '../lib/inventar.js';
 
 const calm = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
-const COMP = { CAB: 'Cabină', S1: 'Stânga, S1', S2: 'Stânga, S2', S3: 'Stânga, S3', D1: 'Dreapta, D1', D2: 'Dreapta, D2', D3: 'Dreapta, D3', P: 'Spate', T: 'Acoperiș' };
-const UNDE = { furtB: 'D1', furtC: 'D1', tevC: 'D2', chei: 'D2', abc: 'D2', red: 'D2', spum: 'D3', fese: 'D3', tub: 'T', gen: 'S1', proi: 'S1', tamb: 'S1', mdb: 'S1', benz: 'S1', pene: 'S2', geam: 'S2', cent: 'S2', scul: 'S3', g5: 'S3', elec: 'S3', con: 'S3', but: 'CAB', rad: 'CAB', gaz: 'CAB', lan: 'CAB', hal: 'CAB', med: 'CAB', corz: 'D3', scf: 'T', can: 'T', lop: 'T' };
-export const poza = (id, lazy = true) => html`<img class="poza" src="img/obiecte/${id}.webp" width="400" height="300" alt="" ${lazy ? html`loading="lazy"` : ''}>`;
 const bilete = m => (m.bil || '').split(',').flatMap(x => { const [a, b] = x.split('–').map(Number); return b ? Array.from({ length: b - a + 1 }, (_, i) => a + i) : a ? [a] : []; });
 const incarca = () => Promise.all([import('../lib/platou.js'), import('../lib/vitrina.js'), import('../lib/modele3d.js')]).then(([a, b, c]) => ({ platou: a.platou, vitrina: b.vitrina, model: c.model }));
 
@@ -30,7 +28,7 @@ export default function (el, ctx) {
 
   /* ---------- fișa ---------- */
   const fisa = m => {
-    const mare = Boolean(m.piese), loc = m.loc || UNDE[m.id], L = mare ? MATERIALE : ACCESORII, urm = L[(L.indexOf(m) + 1) % L.length], ex = m.bil && bilete(m).length; let viu = true, pl = null, O = null, D = null, sel = -1, joc = null; const offs = [];
+    const mare = Boolean(m.piese), loc = unde(m.id)[0], L = mare ? MATERIALE : ACCESORII, urm = L[(L.indexOf(m) + 1) % L.length], ex = m.bil && bilete(m).length; let viu = true, pl = null, O = null, D = null, sel = -1, joc = null; const offs = [];
     const sec = (t, l) => l && html`<section><h2>${t}</h2><ol class="steps">${l.map(x => html`<li>${x}</li>`)}</ol></section>`;
     put(el, html`<div class="nod mat" data-tone="ink"><header class="nod__h"><a class="textbtn" href="#/materiale">${icon('arrow-left')}Toate materialele</a><h1>${m.t}</h1></header>
       <div class="nod__p"><div class="nod__c" id="pl"><div class="load"><i></i></div></div></div>
@@ -40,7 +38,7 @@ export default function (el, ctx) {
           <div id="joc" class="demo" hidden></div>
           <div class="nod__b mat__b"><button type="button" class="btn" data-desfa disabled></button>${m.act && html`<button type="button" class="btn btn--line" data-demo disabled></button>`}</div></div>`}
         ${sec(m.inainte && m.id === 'arac' ? 'Verificarea înainte de folosire' : 'Pregătirea', m.inainte)}${sec('La lucru', m.lucru)}${m.stop && html`<div class="note note--stop">${icon('alert-triangle')}<p>${m.stop}</p></div>`}${m.dupa && html`<section><h2>După folosire</h2><ul class="dots">${m.dupa.map(x => html`<li>${x}</li>`)}</ul></section>`}
-        <dl class="fapte">${loc && html`<div><dt>Loc obișnuit în mașină</dt><dd><a href="#/autospeciala/${loc}?c=${m.id}">${COMP[loc]}</a></dd></div>`}${ex && html`<div><dt>${ex > 1 ? 'Biletele de examen' : 'Biletul de examen'}</dt><dd>${m.bil}</dd></div>`}${m.cine && html`<div><dt>Se cere la</dt><dd>${m.cine}</dd></div>`}</dl>
+        <dl class="fapte">${loc && html`<div><dt>Locul în mașină</dt><dd><a href="#/autospeciala/${loc}?c=${m.id}">${numeZona(loc)}</a></dd></div>`}${ex && html`<div><dt>${ex > 1 ? 'Biletele de examen' : 'Biletul de examen'}</dt><dd>${m.bil}</dd></div>`}${m.cine && html`<div><dt>Se cere la</dt><dd>${m.cine}</dd></div>`}</dl>
         ${mare && html`<button type="button" class="btn btn--line btn--big btn--wide" data-joc disabled>${icon('target')}Arată piesele pe model</button>`}${m.leg && html`<a class="textbtn" href="#/${m.leg[0]}">${m.leg[1]}${icon('chevron-right')}</a>`}
         <a class="row nod__u" href="#/materiale/${urm.id}"><span class="row__t"><span>${mare ? 'Următorul material' : 'Următorul accesoriu'}</span><b>${urm.t}</b></span>${icon('chevron-right')}</a></div></div>`);
 
@@ -90,7 +88,7 @@ export default function (el, ctx) {
     const intreb = () => {
       const b = $('#q', el); gata = false; if (n >= N) { const r = bun > rec(); if (r) store.set('rec-piese', bun); (bun > 6 ? good : bad)(); put(b, html`<h2>${bun} din ${N}</h2><p>${r ? 'Cel mai bun rezultat al tău.' : `Cel mai bun rezultat: ${rec()} din ${N}.`} Piesele greșite le găsești explicate în fișe.</p><div class="btnrow btnrow--fill"><button type="button" class="btn" data-nou>${icon('refresh')}Încă 10</button><a class="btn btn--line" href="#/materiale">Fișele</a></div>`); return; }
       q = L[n]; O?.scoate(); O = M.vitrina(pl, M.model(q.m.id)); const e = q.v ? 0 : 1, [az = .55, inc = .3] = q.m.v || []; O.desfa(e); pl.v.min = O.R0 * .9; pl.v.max = O.R1 * 9; const v = { az, inc, dist: O.dist(e ? O.R1 : O.R0), tinta: (e ? O.C1 : O.C0).toArray() }; pl.pune(v); pl.acasa(v);
-      put(b, html`<p class="demo__s"><span class="muted">${n + 1} din ${N}${bun ? `, ${bun} bune` : ''}</span><br>${q.v ? html`<b>Cum se numește?</b>` : html`Atinge pe model: <b>${q.m.piese[q.i][0]}</b>`}</p>${q.v ? html`<div class="opt">${q.v.map(x => html`<button type="button" class="btn btn--line" data-o="${x.id}">${x.t}</button>`)}</div>` : html`<p class="muted">Din: ${q.m.t}</p>`}`);
+      put(b, html`<p class="demo__s"><span class="muted">${n + 1} din ${N}${bun ? `, ${bun} bune` : ''}</span><br>${q.v ? html`<b>Cum se numește?</b>` : html`Atinge pe model: <b>${q.m.piese[q.i][0]}</b>`}</p>${q.v ? html`<div class="alege">${q.v.map(x => html`<button type="button" class="btn btn--line" data-o="${x.id}">${x.t}</button>`)}</div>` : html`<p class="muted">Din: ${q.m.t}</p>`}`);
     };
     const raspuns = (ok, dat) => { gata = true; if (ok) { bun++; good(); } else bad(); const b = $('#q', el); if (!q.v) O.alege(q.i); $$('[data-o]', b).forEach(x => { x.disabled = true; if (x.dataset.o === q.m.id) x.classList.add('is-bun'); else if (x.dataset.o === dat) x.classList.add('is-rau'); }); const p = document.createElement('div'); p.className = 'btnrow'; put(p, html`<p class="demo__e"><b>${ok ? 'Corect.' : q.v ? `Este: ${q.m.t}.` : `Piesa căutată este cea rămasă în față. Ai atins: ${q.m.piese[dat][0]}.`}</b> ${q.v ? q.m.d || q.m.ce : q.m.piese[q.i][1]}</p><button type="button" class="btn btn--wide" data-urm>${n + 1 < N ? 'Următoarea' : 'Rezultatul'}${icon('arrow-right')}</button>`); b.append(p); n++; $('[data-urm]', b).focus({ preventScroll: true }); p.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); };
     const offs = [on(el, 'click', '[data-o]', (e, b) => { if (!gata) raspuns(b.dataset.o === q.m.id, b.dataset.o); }), on(el, 'click', '[data-urm]', () => { intreb(); scrollTo({ top: 0 }); }), on(el, 'click', '[data-nou]', () => { n = bun = 0; L = set(); intreb(); })];

@@ -22,7 +22,7 @@ export function platou(el, o = {}) {
   };
   const deseneaza = t => {
     cerut = 0; if (!viu) return; const dt = Math.min(.05, (t - (deseneaza.t || t)) / 1000); deseneaza.t = t; let mai = false;
-    if (misc) { const k = Math.min(1, (t - misc.t) / misc.d), q = k * k * (3 - 2 * k); for (const a of ['az', 'inc', 'dist']) v[a] = misc.a[a] + (misc.b[a] - misc.a[a]) * q; tinta.fromArray(misc.a.tinta.map((x, i) => x + (misc.b.tinta[i] - x) * q)); if (k < 1) mai = true; else misc = null; }
+    if (misc) { const k = Math.min(1, Math.max(0, (t - misc.t) / misc.d)), q = k * k * (3 - 2 * k); for (const a of ['az', 'inc', 'dist']) v[a] = misc.a[a] + (misc.b[a] - misc.a[a]) * q; tinta.fromArray(misc.a.tinta.map((x, i) => x + (misc.b.tinta[i] - x) * q)); if (k < 1) mai = true; else misc = null; }
     if (viteza && !tras.size) { v.az += viteza * dt; viteza *= Math.exp(-dt * 5); if (Math.abs(viteza) < .02) viteza = 0; else mai = true; }
     if (bucla && bucla(dt, t) !== false) mai = true; else bucla = null;
     aseaza(); inainte.forEach(f => f()); r.render(scena, camera);
@@ -33,7 +33,7 @@ export function platou(el, o = {}) {
   const masoara = () => { const b = el.getBoundingClientRect(); if (!b.width || !b.height) return; W = b.width; H = b.height; r.setPixelRatio(Math.min(devicePixelRatio || 1, W * H > 9e5 ? 1.5 : 2)); r.setSize(W, H, false); camera.aspect = W / H; foc = v.latime && camera.aspect < v.latime ? v.latime / camera.aspect : 1; camera.updateProjectionMatrix(); cere(); };
   const zoom = k => { misc = null; v.dist = Math.min(v.max, Math.max(v.min, v.dist * k)); cere(); };
   // mută camera lin într-o altă poziție
-  const du = (b, ms = 600) => { viteza = 0; const a = { az: v.az, inc: v.inc, dist: v.dist, tinta: tinta.toArray() }, n = { ...a, ...b }; const d = (n.az - a.az) % (2 * Math.PI); n.az = a.az + (d > Math.PI ? d - 2 * Math.PI : d < -Math.PI ? d + 2 * Math.PI : d); misc = { a, b: n, t: performance.now(), d: calm() ? 1 : ms }; cere(); };
+  const du = (b, ms = 600) => { viteza = 0; const a = { az: v.az, inc: v.inc, dist: v.dist, tinta: tinta.toArray() }, n = { ...a, ...b }; const d = (n.az - a.az) % (2 * Math.PI); n.az = a.az + (d > Math.PI ? d - 2 * Math.PI : d < -Math.PI ? d + 2 * Math.PI : d); misc = { a, b: n, t: performance.now(), d: calm() ? 1 : Math.max(1, ms) }; cere(); };
 
   const tras = new Map(); let ciupit = 0, pornit = null, mutat = 0;
   c.addEventListener('pointerdown', e => { if (e.button > 0) return; tras.set(e.pointerId, [e.clientX, e.clientY]); c.setPointerCapture(e.pointerId); misc = null; viteza = 0; mutat = tras.size > 1 ? 99 : 0; pornit = [e.clientX, e.clientY]; ciupit = 0; v.apasat?.(e); });
