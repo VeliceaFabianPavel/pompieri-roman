@@ -3,7 +3,7 @@ import { nr, metri } from '../lib/fmt.js';
 import { store } from '../lib/store.js';
 import { share, toast } from '../lib/ui.js';
 import { log } from '../lib/jurnal.js';
-import { load, find, numele, hinOf, kemler, CIFRE, CLS, ETI, romb, placa, placaInput, ghidDist, apaRea, REC, T3, VANT, eNoapte } from '../lib/adr.js';
+import { load, find, cuNumar, numele, hinOf, kemler, CIFRE, CLS, ETI, romb, placa, placaInput, ghidDist, apaRea, REC, T3, VANT, eNoapte } from '../lib/adr.js';
 import { legaPlaca } from '../lib/placa.js';
 
 const DES = [['1202', 'Motorină'], ['1203', 'Benzină'], ['1965', 'GPL, amestec'], ['1978', 'Propan'], ['1971', 'Metan comprimat'], ['1972', 'Metan lichid (GNL)'], ['1005', 'Amoniac'], ['1017', 'Clor'], ['1789', 'Acid clorhidric'], ['1830', 'Acid sulfuric'], ['1824', 'Sodă caustică'], ['1791', 'Hipoclorit (clor lichid)'], ['3257', 'Bitum fierbinte'], ['1942', 'Azotat de amoniu'], ['1073', 'Oxigen lichid'], ['1977', 'Azot lichid'], ['2187', 'Dioxid de carbon lichid'], ['1049', 'Hidrogen'], ['1170', 'Etanol'], ['1230', 'Metanol'], ['1263', 'Vopsele'], ['3480', 'Baterii litiu-ion'], ['1950', 'Aerosoli'], ['3082', 'Periculos pentru mediu, lichid']];
@@ -34,9 +34,12 @@ function cauta(el, db, q) {
   const draw = () => {
     const v = i.value.trim(); x.hidden = !v; history.replaceState(history.state, '', v ? '#/adr?q=' + encodeURIComponent(v) : '#/adr');
     if (!v) { put(res, html`<h2 class="mini">Des întâlnite pe drum și în depozite</h2><ul class="rows rows--adr">${DES.map(([n, t]) => { const r = db.by.get(n); return html`<li><a class="row" href="#/adr/${n}">${placa(hinOf(r), n, 'placa--s')}<span class="row__t"><b>${t}</b></span></a></li>`; })}</ul>`); return; }
-    const f = find(db, v, 60);
-    put(res, f.length ? html`<ul class="rows">${f.map(row)}</ul>${f.length === 60 && html`<p class="muted top1">Sunt mai multe rezultate. Scrie încă un cuvânt.</p>`}` : html`<div class="note note--info">${icon('info-circle')}<div><p><b>Nimic pentru „${v}”</b></p><p>Încearcă numărul de pe placă sau o singură parte din denumire.</p></div></div>`);
+    // două sau trei cifre pot fi și numărul de sus de pe placă
+    const h = v.toUpperCase().replace(/^COD\s+/, ''), k = /^(X\d|[2-9])\d{1,2}$/.test(h) ? kemler(h) : '', a = k ? cuNumar(db, h) : [], g = find(db, v, 60), f = g.length ? g : a.slice(0, 60), n = g.length ? a.length : 0;
+    const sus = k ? html`<div class="note note--info">${icon('info-circle')}<div><p><b>${h} sus pe placă:</b> ${k}.</p>${n > 0 && !/^cod/i.test(v) && !h.startsWith('X') && html`<button type="button" class="btn btn--line" data-cod="${h}">Arată substanțele cu ${h} sus</button>`}</div></div>` : '';
+    put(res, html`${sus}${f.length ? html`<ul class="rows">${f.map(row)}</ul>${f.length === 60 && html`<p class="muted top1">Sunt mai multe rezultate. Scrie încă un cuvânt.</p>`}` : html`<div class="note note--info">${icon('info-circle')}<div><p><b>Nimic pentru „${v}”</b></p><p>Încearcă numărul de pe placă sau o singură parte din denumire.</p></div></div>`}`);
   };
+  res.onclick = e => { const b = e.target.closest('[data-cod]'); if (b) { i.value = 'cod ' + b.dataset.cod; draw(); scrollTo(0, 0); } };
   i.oninput = draw; x.onclick = () => { i.value = ''; draw(); i.focus(); }; i.onkeydown = e => { if (e.key === 'Enter') { const f = find(db, i.value, 1)[0]; if (f && /^\d{4}$/.test(i.value.trim())) location.hash = '#/adr/' + f.un; } };
   draw(); if (matchMedia('(min-width: 64em)').matches) i.focus();
 }

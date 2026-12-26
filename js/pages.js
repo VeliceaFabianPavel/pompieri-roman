@@ -29,10 +29,10 @@ export const PAGES = [
 
   { id: 'teste', g: 'antrenament', t: 'Teste', d: 'Pe capitole sau amestecate, cu greșelile reluate', tone: 'cmd', ic: 'list-check', go: 'teste', k: 'test teste intrebari grila quiz examen' },
   { id: 'echipare', g: 'antrenament', t: 'Echipare contra cronometru', ts: 'Echipare', d: 'Ce pui pe tine la alertare și ce iei la fața locului', tone: 'ink', ic: 'stopwatch', go: 'echipare', k: 'echipare eip alerta joc cronometru' },
-  { id: 'pompa', g: 'antrenament', t: 'Panoul pompei', d: 'Pornire, amorsare, refulare, fără cavitație', tone: 'apa', ic: 'gauge', go: 'pompa', k: 'pompa panou pto amorsare cavitatie refulare manovacuometru simulator' },
+  { id: 'pompa', g: 'antrenament', t: 'Panoul pompei', d: 'Pornire, amorsare, refulare, fără cavitație', tone: 'apa', ic: 'gauge', go: 'pompa', k: 'pompa panou pto priza de putere amorsare cavitatie refulare manovacuometru simulator' },
   { id: 'camera', g: 'antrenament', t: 'Camera în flăcări', d: 'Vezi când apare flashoverul și ce îl oprește', tone: 'foc', ic: 'flame', go: 'camera', k: 'camera incendiu simulator flashover backdraft ventilare usa fereastra' },
-  { id: 'labirint', g: 'antrenament', t: 'Labirintul ARAC', d: 'Căutare și salvare în fum, cu aer limitat', tone: 'foc', ic: 'labirint', go: 'labirint', k: 'labirint arac fum victima cautare salvare camera termica joc' },
-  { id: 'atelier', g: 'antrenament', t: 'Atelier de descarcerare', ts: 'Atelier', d: 'Mașină 3D, scule hidraulice, pacient și cronometru', tone: 'ink', ic: 'car', go: 'atelier', k: 'descarcerare atelier misiune foarfeca departator cilindru masina 3d' },
+  { id: 'labirint', g: 'antrenament', t: 'Labirintul ARAC', d: 'Căutare și salvare în fum, cu aer limitat', tone: 'foc', ic: 'labirint', go: 'labirint', k: 'simulator labirint arac fum victima cautare salvare camera termica joc' },
+  { id: 'atelier', g: 'antrenament', t: 'Atelier de descarcerare', ts: 'Atelier', d: 'Mașină 3D, scule hidraulice, pacient și cronometru', tone: 'ink', ic: 'car', go: 'atelier', k: 'simulator descarcerare atelier misiune foarfeca departator cilindru masina 3d' },
   { id: 'exercitiu-triaj', g: 'antrenament', t: 'Exercițiu de triaj', d: 'Zece victime, câteva secunde pentru fiecare', tone: 'med', ic: 'users', go: 'triaj', k: 'triaj exercitiu victime joc start' },
 ];
 export const byId = id => PAGES.find(p => p.id === id);

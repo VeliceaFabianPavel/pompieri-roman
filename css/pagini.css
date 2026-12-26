@@ -429,12 +429,14 @@
 
 /* echipare */
 .pomp { height: 100%; width: auto; margin-inline: auto; }
-.joc { padding: .75rem var(--pad) 0; display: grid; gap: .75rem; max-width: 72rem; }
-.joc__h { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; }
+.joc { padding: .75rem var(--pad) 0; display: grid; grid-template: "h h" auto "o m" auto "p p" auto / 8rem minmax(0, 1fr); gap: .75rem 1rem; max-width: 72rem; }
+.joc__h { grid-area: h; display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; }
 .joc__h h1 { font-size: 1.5rem; }
 .joc__h b { font: 800 1.875rem/1 var(--cond); white-space: nowrap; }
-.joc__o { height: min(27dvh, 19rem); }
-.joc__p { display: grid; grid-template-columns: repeat(auto-fill, minmax(5rem, 1fr)); gap: .5rem; }
+.joc__o { grid-area: o; height: min(26dvh, 19rem); }
+.joc__m { grid-area: m; align-self: center; display: grid; gap: .25rem; font-size: 1.0625rem; line-height: 1.35; }
+.joc__n { font: 800 1.75rem/1.1 var(--cond); } .joc__e { font-weight: 750; color: var(--fire-t); }
+.joc__p { grid-area: p; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .5rem; }
 .joc__p button { display: grid; justify-items: center; align-content: start; gap: .25rem; padding: .375rem .1875rem .4375rem; min-height: 5rem; background: var(--sheet); border: 1.5px solid var(--edge); border-radius: var(--r); font-size: .9375rem; line-height: 1.1; font-weight: 600; touch-action: manipulation; }
 .joc__p svg { height: 2.375rem; width: 100%; }
 .joc__p button:disabled { opacity: .35; }
@@ -444,17 +446,25 @@
 .eq--n { animation: pune .28s ease-out; }
 @keyframes pune { from { transform: translateY(-14px); opacity: 0; } }
 .gata { display: grid; gap: 1.5rem; }
-.gata__o { height: min(40dvh, 22rem); }
+.gata__o { height: min(30dvh, 22rem); }
 .gata p + h1 { margin-top: .25rem; }
 .gata > div:last-child > * + * { margin-top: .75rem; }
 :root[data-theme=noapte] :is(.joc__p button, .joc__o, .gata__o) { background: #cfd8dd; color: #10171c; border-radius: var(--r); }
 @media (min-width: 48em) {
-  .joc { grid-template-columns: 17rem minmax(0, 1fr); gap: 1rem 2rem; padding-top: 1.25rem; }
-  .joc__h { grid-column: 1 / -1; } .joc__h h1 { font-size: 2rem; } .joc__h b { font-size: 2.75rem; }
+  .joc { grid-template: "h h" auto "o p" auto "o m" 1fr / 17rem minmax(0, 1fr); gap: 1rem 2rem; padding-top: 1.25rem; }
+  .joc__m { align-self: start; font-size: 1.1875rem; } .joc__h h1 { font-size: 2rem; } .joc__h b { font-size: 2.75rem; }
   .joc__o { height: min(74dvh, 34rem); }
   .joc__p { grid-template-columns: repeat(auto-fill, minmax(8.5rem, 1fr)); gap: .75rem; align-content: start; }
   .joc__p button { min-height: 8rem; font-size: 1rem; padding: .625rem .375rem; } .joc__p svg { height: 4.25rem; }
-  .gata { grid-template-columns: 14rem minmax(0, 1fr); align-items: center; }
+  .gata { grid-template-columns: 14rem minmax(0, 1fr); align-items: center; } .gata__o { height: min(40dvh, 22rem); }
+}
+@media (max-width: 23.99em) and (orientation: portrait) { .joc__p button { font-size: .875rem; } }
+@media (max-height: 44em) and (orientation: portrait) { .joc__o { height: 18dvh; } .joc__m { font-size: 1rem; line-height: 1.25; } .gata { gap: 1rem; } .gata__o { height: 24dvh; } }
+@media (max-width: 59.99em) and (orientation: landscape) and (max-height: 32em) {
+  .joc { grid-template: "o h" auto "o p" auto "o m" 1fr / 8.500rem minmax(0, 1fr); gap: .5rem 1rem; padding-top: .5rem; }
+  .joc__h h1 { font-size: 1.375rem; } .joc__h b { font-size: 1.75rem; } .joc__o { height: calc(100dvh - var(--bar) - 1rem); }
+  .joc__p { grid-template-columns: repeat(7, minmax(0, 1fr)); gap: .375rem; } .joc__p button { min-height: 5rem; font-size: .875rem; padding: .375rem .125rem; } .joc__p svg { height: 2.375rem; }
+  .joc__m { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 .75rem; font-size: 1rem; } .joc__n { font-size: 1.375rem; }
 }
 
 /* filme și curba incendiului */
@@ -648,7 +658,7 @@ button.pl__t { pointer-events: auto; border: 0; min-height: 2.25rem; }
 @media (max-width: 59.99em) and (max-height: 47em) and (orientation: portrait) { .po:has([data-m=pan][aria-current]) .po__s { display: none; } .po__pan { padding-bottom: .5rem; grid-template-columns: 6.75rem 6.75rem 1fr; gap: .75rem; } .po__d figcaption { font-size: 1rem; } .po__b { justify-self: end; } }
 @media (max-width: 59.99em) and (orientation: landscape) and (max-height: 32em) { .po { grid-template: "h h" auto "p c" auto "j j" auto / 1.1fr 1fr; } .po__h { grid-area: h; } .po__st { grid-area: p; align-self: start; } .po__c { grid-area: c; } .po__j { grid-area: j; } .po__o { font-size: 1rem; } .po__pan { grid-template-columns: 8.5rem 8.5rem 4.75rem; } }
 /* simulatoarele au nevoie de tot ecranul pe telefoane: rămâne săgeata înapoi din bara de sus */
-@media (max-width: 59.99em) and (max-height: 47em) { :root:has(.po) { --nav: .5rem; } :root:has(.po) .tabbar { display: none; } .po__h { min-height: 0; } .po { min-height: calc(100dvh + 6rem); } }
+@media (max-width: 59.99em) and (max-height: 47em) { :root:has(.po, .joc) { --nav: .5rem; } :root:has(.po, .joc) .tabbar { display: none; } .po__h { min-height: 0; } .po { min-height: calc(100dvh + 6rem); } }
 
 /* camera în flăcări; folosește și clasele .po de la panoul pompei */
 .cf__s { position: relative; height: clamp(11.5rem, 64vw, 31dvh); background: linear-gradient(#59656d, #3c474e); overflow: hidden; } .cf__3 { position: absolute; inset: 0; } .cf__x { padding: 5rem var(--pad) 0; text-align: center; } .cf__s.is-gol { height: 11.5rem; color: #fff; } .cf__s.is-gol :is(.muted, p) { color: #fff; }

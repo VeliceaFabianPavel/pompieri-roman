@@ -14,20 +14,30 @@ export const load = () => (P ||= Promise.all(['data/adr.json', 'data/erg_guides.
 export function find(db, q, max = 40) {
   const t = plain(q); if (!t) return [];
   const num = t.replace(/^(un|onu|nr|numar)\s*/, '');
+  // placa întreagă, „33 1203”, sau numai numărul de sus, „cod 33”, „X423”
+  const doua = num.match(/^x?\d{2,3} (\d{4})$/); if (doua && db.by.has(doua[1])) return [db.by.get(doua[1])];
+  const cod = t.match(/^(?:cod|kemler|pericol) (x?\d{2,3})$/) || t.match(/^(x\d{2,3})$/); if (cod) return cuNumar(db, cod[1].toUpperCase()).slice(0, max);
   if (/^\d{1,4}$/.test(num)) { const ex = db.by.get(num.padStart(4, '0')); const pre = db.rows.filter(r => r.un.startsWith(num) && r !== ex); return [...(num.length > 3 && ex ? [ex] : []), ...pre].slice(0, max); }
-  const w = t.split(' '), out = [];
+  // întâi cuvintele întregi, apoi alte forme („baterie”, „baterii”); numai dacă nu iese nimic, fără ultimele două litere
+  const w = t.split(' '), l = new Set(cuvinte(db, w, 0)); cuvinte(db, w, 1).forEach(r => l.add(r)); return (l.size ? [...l] : cuvinte(db, w, 2)).slice(0, max);
+}
+// substanțele cu numărul de pericol dat, cele obișnuite primele
+export const cuNumar = (db, h) => db.rows.filter(r => r.hin.includes(h)).sort((a, b) => COMMON.has(b.un) - COMMON.has(a.un));
+function cuvinte(db, w, taie) {
+  const out = [];
   for (const r of db.rows) {
     let s = 0;
     for (const x of w) {
-      let i = r.a.indexOf(x), j = r.b.indexOf(x);
-      for (let cut = 1; i < 0 && j < 0 && cut < 3 && x.length - cut > 4; cut++) { i = r.a.indexOf(x.slice(0, -cut)); j = r.b.indexOf(x.slice(0, -cut)); }
+      let y = x, i = r.a.indexOf(y), j = r.b.indexOf(y);
+      if (taie && i < 0 && j < 0) { y = x.replace(/(ului|ilor|elor|ul|le)$/, ''); if (y.length > 2) { i = r.a.indexOf(y); j = r.b.indexOf(y); } }
+      for (let cut = 1; cut <= taie && i < 0 && j < 0 && x.length - cut > 4 && (taie > 1 || /[aeiu]$/.test(x)); cut++) { y = x.slice(0, -cut); i = r.a.indexOf(y); j = r.b.indexOf(y); }
       if (i < 0 && j < 0) { s = -1; break; }
-      const word = (h, k) => k >= 0 && (k === 0 || h[k - 1] === ' '), whole = (h, k) => word(h, k) && (k + x.length === h.length || h[k + x.length] === ' ');
+      const word = (h, k) => k >= 0 && (k === 0 || h[k - 1] === ' '), whole = (h, k) => word(h, k) && (k + y.length === h.length || h[k + y.length] === ' ');
       s += (i === 0 ? 40 : whole(r.a, i) ? 24 : word(r.a, i) ? 14 : i >= 0 ? 3 : 0) + (whole(r.b, j) ? 22 : word(r.b, j) ? 10 : j >= 0 ? 2 : 0);
     }
     if (s >= 0) out.push([s - Math.min(20, r.a.length / 12) - (r.flag === 3 ? 30 : 0) + (COMMON.has(r.un) ? 12 : 0), r]);
   }
-  return out.sort((a, b) => b[0] - a[0]).slice(0, max).map(x => x[1]);
+  return out.sort((a, b) => b[0] - a[0]).map(x => x[1]);
 }
 export const COMMON = new Set('1202 1203 1965 1978 1971 1972 1005 1017 1789 1830 1824 1791 3257 1942 2067 1073 1977 1013 2187 1049 1170 1230 1263 1866 3082 3077 3480 3481 1950 2794 1001 1223 1267 1268 1428 1402 2031 2015 1748'.split(' '));
 

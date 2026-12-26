@@ -1,7 +1,6 @@
 import { html, put, $, raw, icon, on, seg, segs } from '../lib/dom.js';
 import { store } from '../lib/store.js';
 import { nr, shuffle } from '../lib/fmt.js';
-import { toast } from '../lib/ui.js';
 import { alarm, audio, good, bad } from '../lib/sound.js';
 import { PIESE, picto, pompier } from '../lib/pompier.js';
 
@@ -13,6 +12,7 @@ const ROL = {
   cmd: { t: 'Comandantul', ia: ['arac', 'top'], nv: ['cor'], alt: 'cordiță de salvare, mănuși electroizolante, cizme de cauciuc, costum anticaloric' },
   sof: { t: 'Conducătorul auto', ia: [], nv: [], alt: 'ARAC, mănuși suplimentare, cizme de cauciuc' },
 };
+const sec = t => (Math.floor(t * 10) / 10).toFixed(1).replace('.', ',');
 const ALCUI = { top: 'Toporașul îl iau servantul 1 și comandantul.', hal: 'Halliganul îl ia servantul 3.', gea: 'Geanta pentru chei și feșe o ia, la nevoie, servantul 2.', cor: 'Cordița nu este în dotarea ta aici.' };
 
 export default function (el) {
@@ -23,17 +23,19 @@ export default function (el) {
       <div class="wrap wrap--read"><section class="sheet"><h2>Ce funcție ai?</h2>${seg('rol', Object.entries(ROL).map(([k, v]) => [k, v.t]), rol)}<button type="button" class="btn btn--fire btn--big btn--wide" data-go>${icon('bell')}Alarma</button><p class="muted">O piesă greșită costă 2 secunde.${r != null ? ` Recordul tău: ${nr(r, 1)} secunde.` : ''}</p></section><p><a href="#/ghid/roluri/echipament">Vezi întâi lista de echipament</a></p></div>`);
   };
   const timp = () => (performance.now() - t0) / 1000 + pen;
-  const ceas = () => { const b = $('#t', el); if (!b) return; b.textContent = nr(Math.floor(timp() * 10) / 10, 1); raf = requestAnimationFrame(ceas); };
+  const ceas = () => { const b = $('#t', el); if (!b) return; b.textContent = sec(timp()); raf = requestAnimationFrame(ceas); };
   const start = () => { audio(); alarm(); pus = []; pen = 0; runda = 1; t0 = performance.now(); joc(shuffle([...OBL, ...NU])); };
   const joc = l => {
-    put(el, html`<div class="joc"><div class="joc__h"><h1>${runda === 1 ? 'La alertare: ce pui pe tine?' : `${ROL[rol].t}, la fața locului: ce iei?`}</h1><b class="num"><span id="t">0</span> s</b></div><div class="joc__o" id="om">${raw(pompier(pus))}</div><div class="joc__p ${runda === 2 ? 'joc__p--2' : ''}">${l.map(i => html`<button type="button" data-p="${i}" title="${PIESE[i].t}">${raw(picto(i))}<span>${PIESE[i].sc || PIESE[i].t}</span></button>`)}</div></div>`);
-    cancelAnimationFrame(raf); ceas(); scrollTo(0, 0);
+    put(el, html`<div class="joc"><div class="joc__h"><h1>${runda === 1 ? 'La alertare: ce pui pe tine?' : `${ROL[rol].t}, la fața locului: ce iei?`}</h1><b class="num"><span id="t">${sec(timp())}</span> s</b></div><div class="joc__o" id="om">${raw(pompier(pus))}</div><div class="joc__m" id="zi" aria-live="polite"></div><div class="joc__p ${runda === 2 ? 'joc__p--2' : ''}">${l.map(i => html`<button type="button" data-p="${i}" title="${PIESE[i].t}">${raw(picto(i))}<span>${PIESE[i].sc || PIESE[i].t}</span></button>`)}</div></div>`);
+    cancelAnimationFrame(raf); zi(); ceas(); scrollTo(0, 0);
   };
+  // câte piese ai pus și, dacă ai greșit, de ce
+  const zi = (t, gresit) => { const L = runda === 1 ? OBL : ROL[rol].ia; put($('#zi', el), html`<p class="joc__n num">${L.filter(x => pus.includes(x)).length} din ${L.length}</p>${t && html`<p>${t}</p>`}${gresit && html`<p class="joc__e">+2 secunde</p>`}`); };
   const ia = (b, i) => {
     const ok = runda === 1 ? OBL.includes(i) : ROL[rol].ia.includes(i), nv = runda === 2 && ROL[rol].nv.includes(i);
-    if (nv) { toast('Asta iei doar la nevoie, la ordin.'); b.disabled = true; return; }
-    if (!ok) { pen += 2; bad(); b.disabled = true; toast(`${PIESE[i].nu || ALCUI[i]} +2 s`); return; }
-    good(); pus.push(i); b.classList.add('is-pus'); b.disabled = true; put($('#om', el), raw(pompier(pus)));
+    if (nv) { zi('Asta iei doar la nevoie, la ordin.'); b.disabled = true; return; }
+    if (!ok) { pen += 2; bad(); b.disabled = true; zi(PIESE[i].nu || ALCUI[i], true); return; }
+    good(); pus.push(i); b.classList.add('is-pus'); b.disabled = true; put($('#om', el), raw(pompier(pus))); zi();
     if (runda === 1) { ordine.push(i); if (OBL.every(x => pus.includes(x))) { if (ROL[rol].ia.length) { runda = 2; setTimeout(() => joc(shuffle(LOC)), 350); } else gata(); } } else if (ROL[rol].ia.every(x => pus.includes(x))) gata();
   };
   const gata = () => {
