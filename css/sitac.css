@@ -32,6 +32,7 @@
 .mb--v, .mb--l { padding: 0 .75rem; font-weight: 700; font-variant-numeric: tabular-nums; }
 .mb--v svg:not(.ic) { width: 1.625rem; height: 1.625rem; color: var(--water-t); }
 .mb--l { background: var(--med); border-color: var(--med); color: #fff; }
+.mb--l.mb--rupt { background: #ffd166; border-color: #10171c; color: #10171c; }
 .mb[hidden], .sit__c[hidden], .sit__x[hidden] { display: none; }
 .sit__x { position: absolute; left: 50%; top: 50%; width: 2.75rem; height: 2.75rem; margin: -1.375rem 0 0 -1.375rem; pointer-events: none; z-index: 1; background: linear-gradient(#e6007e, #e6007e) 50% 0 / 2.5px 1rem no-repeat, linear-gradient(#e6007e, #e6007e) 50% 100% / 2.5px 1rem no-repeat, linear-gradient(#e6007e, #e6007e) 0 50% / 1rem 2.5px no-repeat, linear-gradient(#e6007e, #e6007e) 100% 50% / 1rem 2.5px no-repeat; }
 .sit[data-mod=liber] .maplibregl-canvas { cursor: crosshair; touch-action: none; }

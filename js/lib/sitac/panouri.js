@@ -53,15 +53,18 @@ export function pStraturi(root, A) {
     <label class="switch"><span>Hidranții din evidența noastră</span><input type="checkbox" data-o="hid" ${A.vede.hid ? 'checked' : ''}></label><label class="switch"><span>Fumul și zonele de sub vânt</span><input type="checkbox" data-o="fum" ${A.vede.fum ? 'checked' : ''}></label>
     <section class="sit__g"><h3>Harta fără internet</h3><p id="off"></p><div class="btnrow"><button type="button" class="btn btn--line" data-off="ecran">${icon('download')}Păstrează zona de pe ecran</button><button type="button" class="btn btn--line" data-off="judet">${icon('download')}Tot județul Neamț</button></div><progress id="pr" max="1" value="0" hidden></progress></section>`);
   on(root, 'click', '[data-b]', (e, b) => { A.baza(b.dataset.b); $$('[data-b]', root).forEach(x => x.setAttribute('aria-pressed', x === b)); }); on(root, 'change', '[data-o]', (e, i) => { A.vede[i.dataset.o] = i.checked; store.set('harta-vede', A.vede); A.deseneaza(); });
-  const g = $('#off', root), socot = () => { const n = bucati(A.H.map.getBounds().toArray().flat()).length; g.textContent = `Zona de pe ecran are ${cate(n, 'o bucată', 'bucăți')}, cam ${nr(Math.max(1, n * .035), n < 200 ? 1 : 0)} MB. Rămâne pe dispozitiv și merge fără semnal.`; }; socot(); A.H.map.on('moveend', socot);
+  const g = $('#off', root), socot = () => { const n = bucati(A.H.map.getBounds().toArray().flat()); g.textContent = `Zona de pe ecran are ${cate(n.length, 'o bucată', 'bucăți')}, cam ${nr(mega(n), mega(n) < 10 ? 1 : 0)} MB. Rămâne pe dispozitiv și merge fără semnal.`; }; socot(); A.H.map.on('moveend', socot);
   on(root, 'click', '[data-off]', async (e, b) => {
     const jud = b.dataset.off === 'judet', L = bucati(jud ? [25.72, 46.68, 27.17, 47.33] : A.H.map.getBounds().toArray().flat()); if (!navigator.serviceWorker?.controller) { toast('Browserul nu păstrează încă fișiere. Deschide site-ul încă o dată și revino aici.'); return; }
-    if (L.length > 500 && !await ask('Descarci harta?', `Sunt ${nr(L.length)} de bucăți, cam ${nr(L.length * .035)} MB. E bine să fii pe Wi-Fi.`, 'Descarcă')) return; const p = $('#pr', root); p.hidden = false; b.disabled = true; let ok = 0, i = 0;
+    if (L.length > 500 && !await ask('Descarci harta?', `Sunt ${nr(L.length)} de bucăți, cam ${nr(mega(L))} MB. E bine să fii pe Wi-Fi.`, 'Descarcă')) return; const p = $('#pr', root); p.hidden = false; b.disabled = true; let ok = 0, i = 0;
     const tj = await fetch('https://tiles.openfreemap.org/planet').then(r => r.json()).catch(() => null); if (!tj) { toast('Harta nu a răspuns. Verifică internetul.'); b.disabled = false; p.hidden = true; return; }
     await Promise.all(Array.from({ length: 6 }, async () => { while (i < L.length && root.isConnected) { const [z, x, y] = L[i++]; try { const r = await fetch(tj.tiles[0].replace('{z}', z).replace('{x}', x).replace('{y}', y)); if (r.ok) ok++; } catch { /* mai încercăm cu următoarea */ } p.value = i / L.length; } }));
     b.disabled = false; toast(ok === L.length ? 'Harta este pe dispozitiv.' : `Am păstrat ${nr(ok)} din ${nr(L.length)} de bucăți. Mai încearcă o dată.`);
   });
 }
+// mărimi medii măsurate, în KB, de la apropierea 6 la 14: într-un oraș și pe tot județul
+const KB = [[353, 393, 308, 208, 103, 41, 18, 12, 11], [353, 366, 302, 127, 42, 15, 12, 3, 3]];
+const mega = L => L.reduce((t, [z]) => t + KB[L.length > 400 ? 1 : 0][z - 6], 0) / 1000;
 function bucati([w, s, e, n]) { const o = [], X = (l, z) => Math.floor((l + 180) / 360 * 2 ** z), Y = (l, z) => Math.floor((1 - Math.asinh(Math.tan(l * Math.PI / 180)) / Math.PI) / 2 * 2 ** z); for (let z = 6; z <= 14; z++) for (let x = X(w, z); x <= X(e, z); x++) for (let y = Y(n, z); y <= Y(s, z); y++) o.push([z, x, y]); return o; }
 
 export function pCauta(root, A) {

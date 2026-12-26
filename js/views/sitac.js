@@ -28,7 +28,7 @@ export default async function (el, ctx) {
 
   const lat = matchMedia('(min-width: 64em)'), baza0 = store.get('harta-baza', 'harta'), tema = R.dataset.theme === 'noapte' ? 'noapte' : 'zi';
   const A = { P: null, H: null, sel: null, mod: 'nav', plan1: false, vede: { hid: true, fum: true, ...store.get('harta-vede', {}) }, hid: store.get('hidranti', []), cand: null, hsel: null };
-  let foaie = null, pan = null, ciorna = null, gataSalvat = null, live = null, trei = null, sofer = null;
+  let foaie = null, pan = null, ciorna = null, gataSalvat = null, live = null, rupt = 0, trei = null, sofer = null;
   A.P = await primul(); const v0 = A.P.v || store.get('harta-loc') || ROMAN;
   const H = A.H = new Harta($('#harta', el), { c: v0.c, z: v0.z, tema, baza: baza0 }); await H.gata; if (!S.isConnected) { H.inchide(); return null; }
   window.__sitac = A; // pentru verificări din consolă
@@ -163,7 +163,13 @@ export default async function (el, ctx) {
   };
 
   /* ---------- lucrul împreună, 3D, loc ---------- */
-  A.impreuna = async cod => { const m = await import('../lib/sitac/live.js'); m.impreuna(A, { live: () => live, set: x => { live = x; const b = $('#live', el); b.hidden = !x; if (x) put(b, html`${icon('users')}<span>${x.cod}</span>`); }, reimp }, cod); };
+  A.impreuna = async cod => { const m = await import('../lib/sitac/live.js'); m.impreuna(A, { live: () => live, set: x => {
+    live = x; const b = $('#live', el); b.hidden = !x; if (!x) { clearTimeout(rupt); rupt = 0; return; }
+    const ok = x.conectat > 0, cazut = !ok && x.afost, cod = x.cod.replace(/(.{4})/, '$1 '); b.classList.toggle('mb--rupt', cazut);
+    b.setAttribute('aria-label', ok ? `Harta comună, cod ${cod}` : cazut ? 'Harta comună, fără legătură' : 'Harta comună, se conectează'); put(b, html`${icon(cazut ? 'wifi-off' : 'users')}<span>${ok ? cod : cazut ? 'Fără legătură' : 'Mă conectez'}</span>`);
+    if (cazut && !rupt) rupt = setTimeout(() => { rupt = -1; toast('S-a întrerupt legătura cu colegii. Lucrează mai departe: semnele pleacă singure când revine.'); }, 4000);
+    if (ok && rupt) { if (rupt === -1) toast('Legătura a revenit. Hărțile se potrivesc singure.'); else clearTimeout(rupt); rupt = 0; }
+  }, reimp }, cod); };
   $('#live', el).onclick = () => A.impreuna();
   A.baza = b => { store.set('harta-baza', b); H.setBaza(b); A.deseneaza(); };
   $('#b3', el).onclick = async e => { const b = e.currentTarget, on3 = !H.trei; b.setAttribute('aria-pressed', on3); H.set3D(on3); $('#nord', el).hidden = !on3; if (on3 && !trei) { try { const m = await import('../lib/sitac/trei.js'); trei = await m.porneste(H); } catch (x) { console.error(x); } } trei?.vizibil(on3); A.deseneaza(); };
@@ -186,6 +192,6 @@ export default async function (el, ctx) {
   adr(); if (ctx.q.get('cod')) A.impreuna(ctx.q.get('cod'));
   return {
     route: async (s, q) => { if (q.get('p')) location.reload(); adr(); },
-    off: () => { delete R.dataset.plin; sofer?.opreste(); A.acum(); live?.opreste(); trei?.opreste?.(); if (urm != null) navigator.geolocation.clearWatch(urm); removeEventListener('keydown', taste); document.removeEventListener('visibilitychange', pleaca); lat.removeEventListener('change', comuta); H.inchide(); delete window.__sitac; const t = document.getElementById('title'); if (t) t.textContent = ''; },
+    off: () => { delete R.dataset.plin; sofer?.opreste(); A.acum(); live?.opreste(); clearTimeout(rupt); trei?.opreste?.(); if (urm != null) navigator.geolocation.clearWatch(urm); removeEventListener('keydown', taste); document.removeEventListener('visibilitychange', pleaca); lat.removeEventListener('change', comuta); H.inchide(); delete window.__sitac; const t = document.getElementById('title'); if (t) t.textContent = ''; },
   };
 }

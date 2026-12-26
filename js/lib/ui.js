@@ -34,7 +34,7 @@ export function askText(title, { label, value = '', yes = 'Salvează', multi = f
 export async function share({ title, text, url, file }) {
   const d = { title, text, url }; if (file && navigator.canShare?.({ files: [file] })) d.files = [file];
   if (navigator.share) { try { await navigator.share(d); return true; } catch (e) { if (e.name === 'AbortError') return false; } }
-  if (file) { save(file.name, file); return true; }
+  if (file) { save(file.name, file); toast('Fișierul a fost salvat pe dispozitiv.'); return true; }
   return copy([text, url].filter(Boolean).join('\n'));
 }
 export async function copy(t) { try { await navigator.clipboard.writeText(t); toast('Copiat'); return true; } catch { const a = document.createElement('textarea'); a.value = t; document.body.append(a); a.select(); const ok = document.execCommand('copy'); a.remove(); toast(ok ? 'Copiat' : 'Browserul nu permite copierea'); return ok; } }

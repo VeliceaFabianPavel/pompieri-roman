@@ -46,7 +46,7 @@ const trece = async (u, f) => new Uint8Array(await new Response(new Blob([u]).st
 export class Live {
   constructor(A, cod, k, schimbat) {
     Object.assign(this, { A, cod, k, schimbat, eu: uid(), oameni: new Map(), are: new Map(), ultim: 0 }); A.P.eu = this.eu;
-    const s = store.get('live-server', ''); this.s = (s ? [s] : SERV).map(u => new Mqtt(u, 'gp-sitac/' + k.canal, m => this.vine(m), c => { if (c) this.am(true); this.schimbat(); }));
+    const s = store.get('live-server', ''); this.s = (s ? [s] : SERV).map(u => new Mqtt(u, 'gp-sitac/' + k.canal, m => this.vine(m), c => { if (c) { this.afost = true; this.am(true); } this.schimbat(); }));
     this.t = setInterval(() => { this.am(true); for (const [i, o] of this.oameni) if (Date.now() - o.t > 70000) this.oameni.delete(i); this.schimbat(); }, 22000);
   }
   get conectat() { return this.s.filter(x => x.gata).length; }
