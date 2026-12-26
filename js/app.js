@@ -72,7 +72,7 @@ async function route() {
 let io;
 function watchTitle() {
   io?.disconnect(); const h = $('h1', main), t = $('#title'); t.classList.toggle('is-off', Boolean(h));
-  if (!h) return; io = new IntersectionObserver(([e]) => t.classList.toggle('is-off', e.isIntersecting), { rootMargin: '-56px 0px 0px' }); io.observe(h);
+  if (!h) return; io = new IntersectionObserver(([e]) => { if (h.isConnected) t.classList.toggle('is-off', e.isIntersecting); else if ($('h1', main)) watchTitle(); }, { rootMargin: '-56px 0px 0px' }); io.observe(h);
 }
 function mark(page, first) {
   $$('#side li a, #side h2 a').forEach(a => { const h = a.getAttribute('href').slice(2); a.toggleAttribute('aria-current', h === (page?.id || first) && h !== ''); if (a.hasAttribute('aria-current')) a.setAttribute('aria-current', 'page'); });

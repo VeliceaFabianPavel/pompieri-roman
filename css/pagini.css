@@ -66,11 +66,12 @@
 .romburi figcaption { line-height: 1.2; max-width: 9rem; }
 @media (max-width: 39.99em) { .fisa__h { gap: 1rem; } .romburi svg { width: 48px; height: 48px; } }
 .adrs + .adrs { margin-top: 1.25rem; }
-.adrs h4 { margin: .875rem 0 .4375rem; }
+.adrs :is(h4, .h4) { margin: .875rem 0 .4375rem; }
 .adrs h3 { margin-bottom: .5rem; }
 #gh { padding-top: .25rem; }
 .fields--s { gap: .875rem 1.5rem; }
 .vals--2 { grid-template-columns: repeat(auto-fit, minmax(min(100%, 11rem), 1fr)); }
+@media (min-width: 40em) { .vals--6 { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 .vals--1 { grid-template-columns: 1fr; }
 @media (min-width: 40em) { .vals--1 { grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr)); } }
 .rows--adr { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 16rem), 1fr)); gap: 1px; background: var(--rule); }
@@ -78,7 +79,7 @@
 .cum { display: grid; gap: 1rem; }
 .cum .placa { justify-self: start; }
 .cif { font: 800 1.625rem/1 var(--cond) !important; width: 2.5rem; }
-.det > summary { cursor: pointer; list-style: none; display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+.det > summary { cursor: pointer; list-style: none; min-height: 2.75rem; display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
 .det > summary::-webkit-details-marker { display: none; }
 .det > summary::after { content: ''; width: .6875rem; height: .6875rem; margin: 0 .375rem .25rem 0; border: solid var(--ink-2); border-width: 0 3px 3px 0; transform: rotate(45deg); flex: none; }
 .det[open] > summary::after { transform: rotate(-135deg); margin-bottom: -.375rem; }
@@ -455,6 +456,7 @@
 
 /* filme și curba incendiului */
 .curba { display: grid; gap: .875rem 2rem; }
+.curba__l input[type=range] { width: calc(85.556% + 1.75rem); margin-left: calc(11.667% - .875rem); }
 .curba__s { display: grid; grid-template-columns: minmax(0, 11rem) minmax(0, 1fr); gap: 1rem; align-items: center; min-height: 8rem; }
 .curba__t { line-height: 1.2; }
 .curba__s h3 { margin-top: .375rem; }
@@ -462,6 +464,7 @@
 .curba__g svg { width: 100%; height: auto; }
 .curba__g text { font: 600 12.5px var(--sans); fill: var(--ink-2); font-variant-numeric: tabular-nums; }
 .cg { stroke: var(--rule); stroke-width: 1; }
+.curba__g .cn { paint-order: stroke; stroke: var(--sheet); stroke-width: 6px; stroke-linejoin: round; }
 .cl { fill: none; stroke: var(--fire-t); stroke-width: 3; stroke-linecap: round; }
 .cc { fill: none; stroke: var(--edge); stroke-width: 1.5; stroke-dasharray: 2 5; stroke-linecap: round; }
 .cx { stroke: var(--ink); stroke-width: 1.5; }
@@ -612,7 +615,7 @@ button.pl__t { pointer-events: auto; border: 0; min-height: 2.25rem; }
 .wrap .acc:has(.au__g) summary::after { margin-left: .5rem; }
 .au__v { border-top: 1px solid var(--rule); padding: .25rem 0; } .au__v > div:first-child { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; align-items: center; gap: .375rem; line-height: 1.25; font-size: 1.0625rem; } .au__v .iconbtn { border: 1.5px solid var(--edge); width: 3.25rem; }
 .au__v [data-ok][aria-pressed=true] { background: var(--med); border-color: var(--med); color: #fff; } .au__v [data-pb][aria-pressed=true] { background: var(--fire); border-color: var(--fire); color: #fff; } .au__pb { display: grid; gap: .5rem; padding: .5rem 0 .625rem; }
-#fin { margin-top: 1.5rem; display: grid; gap: 1rem; } .au__rap { white-space: pre-wrap; font: inherit; } .au__reg { margin-top: 1.5rem; } .au__reg + .btnrow { margin-top: 1.5rem; }
+.au__fin { margin-top: 1.5rem; display: grid; gap: 1rem; } .au__rap { white-space: pre-wrap; font: inherit; } .au__reg { margin-top: 1.5rem; } .au__reg + .btnrow { margin-top: 1.5rem; }
 @media (min-width: 60em) { .au__c { padding: 0; } .au__o { display: grid; grid-template-columns: repeat(auto-fill, minmax(8.75rem, 1fr)); padding: 0; overflow: visible; } .au__d, .au__m { padding-inline: 0; } .au__pr { top: 0; } }
 
 /* panoul pompei */

@@ -23,7 +23,7 @@ export default function (el, ctx) {
   const grafic = () => {
     const alt = k === 'aer' ? 'inchis' : 'aer';
     put($('#g', el), html`<svg viewBox="0 0 360 214" role="img" aria-label="Temperatura la plafon în timp, ${CURBE[k].t.toLowerCase()}">${[0, 250, 500, 750, 1000].map(c => html`<path class="cg" d="M42 ${Y(c)}H350"/><text x="37" y="${Y(c) + 4}" text-anchor="end">${nr(c)}</text>`)}<text x="0" y="14">°C la plafon</text><text x="350" y="206" text-anchor="end">timp</text>
-      <path class="cc" d="${lin(CURBE[alt].p)}"/><path class="cl" d="${lin(CURBE[k].p)}"/><path class="cx" id="cx" d=""/><circle class="cp" id="cp" r="7"/></svg>`);
+      <path class="cc" d="${lin(CURBE[alt].p)}"/><path class="cl" d="${lin(CURBE[k].p)}"/><path class="cx" id="cx" d=""/><text class="cn" x="${X(47)}" y="${Y(880)}" text-anchor="end">cu ușa deschisă</text><text class="cn" x="${X(57)}" y="${Y(90)}" text-anchor="middle">cu totul închis</text><circle class="cp" id="cp" r="7"/></svg>`);
     put($('#tb', el), html`<table class="tbl tbl--stack"><thead><tr><th>Faza</th><th>La plafon</th><th>Ce vezi</th><th>Ce faci</th></tr></thead><tbody>${CURBE[k].f.map((f, i, a) => { const m = a[i + 1] ? a[i + 1].la : 100; return html`<tr><th scope="row">${f.t}</th><td data-l="La plafon">${nr(Math.round(la(f.la) / 10) * 10)}–${nr(Math.round(la(m) / 10) * 10)} °C</td><td data-l="Ce vezi">${f.v}</td><td data-l="Ce faci">${f.c}</td></tr>`; })}</tbody></table>`); punct();
   };
   let fz; const punct = () => {

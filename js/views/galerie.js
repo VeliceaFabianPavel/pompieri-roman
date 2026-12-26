@@ -12,10 +12,10 @@ async function mica(f, max = 1600) {
 }
 const b64 = b => new Promise(ok => { const r = new FileReader(); r.onload = () => ok(r.result); r.readAsDataURL(b); });
 
-export default function (el, ctx) {
+export default async function (el, ctx) {
   let L = [], urls = new Map(), tip = '', id0 = ctx.sub;
   const url = x => { if (!urls.has(x.id)) urls.set(x.id, URL.createObjectURL(x.img)); return urls.get(x.id); };
-  const citeste = async () => { try { L = (await poze.all()).sort((a, b) => (b.data || '').localeCompare(a.data || '')); } catch { L = null; } desen(); };
+  const citeste = async () => { try { L = (await poze.all()).sort((a, b) => (b.data || '').localeCompare(a.data || '')); } catch { L = null; } if (el.dataset.view === 'galerie') desen(); };
   const desen = () => {
     if (!L) { put(el, html`<div class="wrap wrap--read"><h1>Intervențiile noastre</h1><p>Browserul nu permite păstrarea fotografiilor, probabil din cauza modului privat. Deschide site-ul într-o fereastră obișnuită.</p></div>`); return; }
     const tipuri = TIP.filter(t => L.some(x => x.tip === t)), V = L.filter(x => !tip || x.tip === tip);
@@ -48,6 +48,6 @@ export default function (el, ctx) {
   on(el, 'click', '[data-add]', adauga); on(el, 'click', '[data-id]', (e, b) => arata(b.dataset.id)); on(el, 'click', '[data-tip]', (e, b) => { tip = b.dataset.tip; desen(); });
   on(el, 'click', '[data-exp]', async () => { const g = []; for (const x of L) g.push({ ...x, img: await b64(x.img) }); const f = new File([JSON.stringify({ app: 'ghidul-pompierului', v: 1, galerie: g })], `interventii-${azi()}.json`, { type: 'application/json' }); if (matchMedia('(pointer: coarse)').matches) await share({ title: 'Intervențiile noastre', file: f }); else { save(f.name, f); toast('Fișierul a fost salvat. Trimite-l colegilor.'); } });
   on(el, 'click', '[data-imp]', async () => { const [f] = await pick('.json,application/json'); if (!f) return; try { const d = JSON.parse(await f.text()), a = (d.galerie || []).filter(x => /^data:image\//.test(x.img || '') && x.id); if (!a.length) throw 0; let n = 0; for (const x of a) { if (L.some(y => y.id === x.id)) continue; const [h, s] = x.img.split(','), bin = Uint8Array.from(atob(s), c => c.charCodeAt(0)); await poze.put({ id: String(x.id), t: String(x.t || ''), tip: TIP.includes(x.tip) ? x.tip : 'Altceva', loc: String(x.loc || ''), data: /^\d{4}-\d\d-\d\d$/.test(x.data) ? x.data : '', lec: String(x.lec || ''), img: new Blob([bin], { type: h.slice(5).split(';')[0] }) }); n++; } toast(n ? `Am adăugat ${cate(n, 'o fotografie', 'fotografii')}.` : 'Le aveai deja pe toate.'); citeste(); } catch { toast('Fișierul nu conține o colecție de fotografii.'); } });
-  citeste().then(() => { if (id0) arata(id0); });
+  await citeste(); if (id0 && L) arata(id0);
   return { off: () => urls.forEach(u => URL.revokeObjectURL(u)) };
 }

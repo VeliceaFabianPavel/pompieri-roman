@@ -25,7 +25,7 @@ export function stepper({ id, label, value, min = 0, max = 9999, step = 1, unit 
   const ch = Math.max(String(max).length, String(value).length) + (step < 1 ? 1 : 0);
   return html`<div class="stp" data-stp="${id}" data-min="${min}" data-max="${max}" data-step="${step}">
     <label class="stp__l" for="f-${id}">${label}${hint && html`<span>${hint}</span>`}</label>
-    <div class="stp__r" style="--ch:${ch}"><button type="button" data-d="-1" aria-label="Scade: ${label}">−</button><div><input id="f-${id}" inputmode="decimal" autocomplete="off" value="${String(value).replace('.', ',')}">${unit && html`<small>${unit}</small>`}</div><button type="button" data-d="1" aria-label="Crește: ${label}">+</button></div></div>`;
+    <div class="stp__r" style="--ch:${ch}"><button type="button" data-d="-1" aria-label="Scade: ${label}">−</button><label><input id="f-${id}" inputmode="decimal" autocomplete="off" value="${String(value).replace('.', ',')}">${unit && html`<small>${unit}</small>`}</label><button type="button" data-d="1" aria-label="Crește: ${label}">+</button></div></div>`;
 }
 export function steppers(root, change) {
   const all = Object.fromEntries($$('[data-stp]', root).map(b => {

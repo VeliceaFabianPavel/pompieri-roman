@@ -14,7 +14,7 @@ export default function (el, ctx) {
 function unealta(el) {
   put(el, html`<div class="wrap wrap--read"><h1 class="sr">Resuscitare</h1><section class="sheet rcp">
     ${seg('mod', Object.entries(MOD).map(([k, m]) => [k, `${m.t} ${m.c}:${m.v}`]), R.mode, 'seg--fill')}
-    <button type="button" class="inima" id="go" aria-label="Pornește sau oprește metronomul"><span id="n"></span><small id="f"></small></button>
+    <button type="button" class="inima" id="go"><span id="n"></span><small id="f"></small></button>
     <div class="vals"><div class="val"><span>De la început</span><b id="tt">00:00</b></div><div class="val" id="cb"><span>Până la analiză</span><b id="tc">2:00</b></div><div class="val"><span>Șocuri</span><b id="ts">0</b></div><div class="val" id="ab" hidden><span>De la adrenalină</span><b id="ta"></b></div></div>
     <div class="btnrow btnrow--fill" id="act"><button type="button" class="btn btn--line" data-e="soc">${icon('bolt')}Șoc administrat</button><button type="button" class="btn btn--line" data-e="fara">Fără șoc</button><button type="button" class="btn btn--line" data-e="adr">Adrenalină</button></div>
     <div class="btnrow btnrow--fill" id="end"><button type="button" class="btn btn--tone" data-rosc>${icon('heartbeat')}Are puls și respiră</button><button type="button" class="btn btn--line" data-stop>Oprește</button></div>
@@ -23,7 +23,7 @@ function unealta(el) {
     <p class="muted">Schimbați salvatorul la 2 minute, la analiza DEA. Pauzele dintre compresiuni rămân sub 10 secunde. Toate momentele se scriu singure în <a href="#/jurnal">jurnalul intervenției</a>.</p></div>`);
   const go = $('#go', el), n = $('#n', el), f = $('#f', el); let raf = 0, un = null, warned = 0;
   const cum = () => { const m = MOD[R.mode]; $('#cum', el).textContent = `${m.cum} Adâncime: ${m.cm}. Lasă pieptul să revină complet.${m.ini ? ' Începi cu 5 ventilații.' : ''}`; };
-  const ui = () => { const a = store.get('rcp-activ'); go.classList.toggle('is-on', R.on); $('#act', el).hidden = $('#end', el).hidden = !a; if (!R.on) { n.textContent = a ? 'Continuă' : 'Start'; f.textContent = a ? 'în pauză' : 'atinge ca să pornești'; go.style.setProperty('--k', 1); } if (R.on && !un) un = awake(); if (!R.on && un) { un(); un = null; } };
+  const ui = () => { const a = store.get('rcp-activ'); go.classList.toggle('is-on', R.on); if (R.on) go.setAttribute('aria-label', 'Oprește metronomul'); else go.removeAttribute('aria-label'); $('#act', el).hidden = $('#end', el).hidden = !a; if (!R.on) { n.textContent = a ? 'Continuă' : 'Start'; f.textContent = a ? 'în pauză' : 'atinge ca să pornești'; go.style.setProperty('--k', 1); } if (R.on && !un) un = awake(); if (!R.on && un) { un(); un = null; } };
   const frame = () => {
     raf = requestAnimationFrame(frame); const a = store.get('rcp-activ'), now = Date.now();
     if (a) { $('#tt', el).textContent = mmss((now - a.start) / 1000); const c = 120 - (now - (R.ciclu || a.start)) / 1000, late = c <= 0; $('#tc', el).textContent = late ? 'Acum' : mmss(c + .99).replace(/^0/, ''); $('#cb', el).dataset.level = late ? 'alert' : c < 15 ? 'warn' : ''; $('#ts', el).textContent = a.socuri; $('#ab', el).hidden = !a.adrT; if (a.adrT) { const s = (now - a.adrT) / 1000; $('#ta', el).textContent = mmss(s); $('#ab', el).dataset.level = s > 180 ? 'warn' : ''; }
