@@ -15,7 +15,7 @@ function unealta(el) {
   put(el, html`<div class="wrap wrap--read"><h1 class="sr">Resuscitare</h1><section class="sheet rcp">
     ${seg('mod', Object.entries(MOD).map(([k, m]) => [k, `${m.t} ${m.c}:${m.v}`]), R.mode, 'seg--fill')}
     <button type="button" class="inima" id="go"><span id="n"></span><small id="f"></small></button>
-    <div class="vals"><div class="val"><span>De la început</span><b id="tt">00:00</b></div><div class="val" id="cb"><span>Până la analiză</span><b id="tc">2:00</b></div><div class="val"><span>Șocuri</span><b id="ts">0</b></div><div class="val" id="ab" hidden><span>De la adrenalină</span><b id="ta"></b></div></div>
+    <div class="vals vals--rcp"><div class="val"><span>De la început</span><b id="tt">00:00</b></div><div class="val" id="cb"><span>Până la analiză</span><b id="tc">2:00</b></div><div class="val"><span>Șocuri</span><b id="ts">0</b></div><div class="val" id="ab" hidden><span>De la adrenalină</span><b id="ta"></b></div></div>
     <div class="btnrow btnrow--fill" id="act"><button type="button" class="btn btn--line" data-e="soc">${icon('bolt')}Șoc administrat</button><button type="button" class="btn btn--line" data-e="fara">Fără șoc</button><button type="button" class="btn btn--line" data-e="adr">Adrenalină</button></div>
     <div class="btnrow btnrow--fill" id="end"><button type="button" class="btn btn--tone" data-rosc>${icon('heartbeat')}Are puls și respiră</button><button type="button" class="btn btn--line" data-stop>Oprește</button></div>
     <p id="cum" class="muted"></p></section>

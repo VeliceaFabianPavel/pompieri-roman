@@ -72,6 +72,9 @@
 .fields--s { gap: .875rem 1.5rem; }
 .vals--2 { grid-template-columns: repeat(auto-fit, minmax(min(100%, 11rem), 1fr)); }
 @media (min-width: 40em) { .vals--6 { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+/* cât timp nu s-a dat adrenalină sunt trei casete: a treia ocupă tot rândul, ca să nu rămână un loc gol */
+.vals--rcp:has(> [hidden]) > :nth-child(3) { grid-column: 1 / -1; }
+@media (min-width: 40em) { .vals--rcp:has(> [hidden]) { grid-template-columns: repeat(3, minmax(0, 1fr)); } .vals--rcp:has(> [hidden]) > :nth-child(3) { grid-column: auto; } }
 .vals--1 { grid-template-columns: 1fr; }
 @media (min-width: 40em) { .vals--1 { grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr)); } }
 .rows--adr { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 16rem), 1fr)); gap: 1px; background: var(--rule); }
