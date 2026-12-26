@@ -22,12 +22,7 @@ function roataMare(P, x, z, s, dubla) {
   const e = x + s * w / 2; P.la([e, r, z], [0, s > 0 ? PI / 2 : -PI / 2, 0], () => { P.strung(dubla ? [[.29, .0], [.275, -.02], [.255, -.13], [.17, -.15], [.12, -.13], [.115, -.02], [.1, 0], [0, 0]] : [[.29, -.01], [.275, -.02], [.25, -.09], [.2, -.05], [.16, .03], [.115, .04], [.1, .055], [0, .055]], 0, 0, 0, 'galvan', 'z', 40); for (let i = 0; i < 10; i++) { const a = i / 10 * 2 * PI, q = dubla ? -.135 : .03; P.cil(.013, .03, Math.cos(a) * .145, Math.sin(a) * .145, q, 'otel', 'z', .013, 6); if (!dubla) P.cil(.022, .006, Math.cos(a + .3) * .215, Math.sin(a + .3) * .215, -.055, 'mat', 'z', .022, 12); } });
 }
 
-// lumina de studio pentru mașină: aceeași pentru pagină și pentru joc
-export function lumineaza(pl, raza = 6) {
-  pl.r.toneMapping = T.NeutralToneMapping; pl.r.toneMappingExposure = 1.05; pl.scena.environment = pl.studio ||= studio(pl.r); pl.scena.environmentIntensity = .7; pl.hemi.intensity = .6; pl.soare.intensity = 1.9; pl.contra.intensity = .35;
-  pl.soare.castShadow = true; Object.assign(pl.soare.shadow.camera, { left: -raza, right: raza, top: raza, bottom: -raza, near: .1, far: 70 }); pl.soare.shadow.mapSize.set(2048, 2048); pl.soare.shadow.bias = -.0005; pl.soare.shadow.normalBias = .02; pl.soare.shadow.radius = 4;
-  const p = new T.Mesh(new T.CircleGeometry(24, 48), new T.ShadowMaterial({ opacity: .26 })); p.rotation.x = -PI / 2; p.receiveShadow = true; pl.scena.add(p);
-}
+export { lumineaza } from './forme.js';
 
 export function camion(pl, tip = 'at4') {
   const t = TIPURI[tip], L = t.L, f = -L / 2, b = L / 2, c0 = f + A + .1, g = new T.Group(), mat = material(), zone = {}, usi = {}, rul = {}, P = new Corp(), pune = (C, la = g, m = mat) => { const q = new T.Mesh(C.geo(), m); q.castShadow = q.receiveShadow = true; la.add(q); return q; };

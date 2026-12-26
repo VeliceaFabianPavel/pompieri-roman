@@ -82,6 +82,13 @@ export function studio(r) {
   const g = new T.PMREMGenerator(r), t = g.fromScene(s, .035).texture; g.dispose(); s.traverse(x => { x.geometry?.dispose(); x.material?.dispose(); }); return t;
 }
 
+// lumina de studio pentru mașini: aceeași pentru pagină și pentru joc
+export function lumineaza(pl, raza = 6) {
+  pl.r.toneMapping = T.NeutralToneMapping; pl.r.toneMappingExposure = 1.05; pl.scena.environment = pl.studio ||= studio(pl.r); pl.scena.environmentIntensity = .7; pl.hemi.intensity = .6; pl.soare.intensity = 1.9; pl.contra.intensity = .35;
+  pl.soare.castShadow = true; Object.assign(pl.soare.shadow.camera, { left: -raza, right: raza, top: raza, bottom: -raza, near: .1, far: 70 }); pl.soare.shadow.mapSize.set(2048, 2048); pl.soare.shadow.bias = -.0005; pl.soare.shadow.normalBias = .02; pl.soare.shadow.radius = 4;
+  const p = new T.Mesh(new T.CircleGeometry(24, 48), new T.ShadowMaterial({ opacity: .26 })); p.rotation.x = -PI / 2; p.receiveShadow = true; pl.scena.add(p);
+}
+
 /* ---------- piese care se repetă ---------- */
 // racord Storz cu fața spre +z, în origine; R = raza exterioară: C .049, B .063, A .091
 export function storz(P, R, poz, rot, mat = 'alu') { return P.la(poz, rot, () => { const L = R * .95; P.strung([[R * .56, -L], [R * .74, -L], [R * .74, -L * .62], [R * .97, -L * .52], [R, -L * .46], [R, -.004], [R - .004, 0], [R * .66, 0], [R * .66, -.012, 'cauciuc'], [R * .54, -.012], [R * .54, -L * .8, 'mat'], [0, -L * .8]], 0, 0, 0, mat, 'z', 32); for (const a of [0, PI]) P.la([0, 0, 0], [0, 0, a], () => { P.cutie(R * .5, R * .2, .02, 0, R * .84, .008, mat, .003); P.cutie(R * .3, R * .16, L * .4, 0, R * .98, -L * .26, mat, .004); }); }); }
