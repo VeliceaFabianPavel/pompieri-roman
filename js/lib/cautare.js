@@ -11,7 +11,7 @@ const index = () => (P ||= (async () => {
   await Promise.all([
     get('../content/ghiduri.js', m => Object.entries(m.GHIDURI).forEach(([id, g]) => g.cap.forEach(c => add(c.t, g.t, `ghid/${id}/${c.id}`, g.tone, g.ic, (c.k || '') + ' ' + text(c.b))))),
     get('../content/noduri.js', m => m.NODURI.forEach(n => add(n.t, 'Noduri. ' + n.scurt, 'noduri/' + n.id, 'ink', 'nod', n.alt + ' ' + n.folos))),
-    get('../content/materiale.js', m => m.MATERIALE.forEach(n => add(n.t, 'Materiale. ' + n.scurt, 'materiale/' + n.id, 'ink', 'tool', n.piese.map(x => x[0]).join(' ')))),
+    get('../content/materiale.js', m => { m.MATERIALE.forEach(n => add(n.t, 'Materiale. ' + n.scurt, 'materiale/' + n.id, 'ink', 'tool', n.piese.map(x => x[0]).join(' ') + (n.bil ? ' bilet ' + n.bil : ''))); m.ACCESORII.forEach(n => add(n.t, n.d, 'materiale/' + n.id, 'ink', 'tool')); }),
     get('../content/filme.js', m => m.FILME.forEach(f => add(f.t, 'Film. ' + f.d, 'video/' + f.id, 'foc', 'brand-youtube', f.k || ''))),
   ]);
   return out;

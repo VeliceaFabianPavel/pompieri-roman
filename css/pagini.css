@@ -540,3 +540,41 @@ button.pl__t { pointer-events: auto; border: 0; min-height: 2.25rem; }
   .nod__b { padding-inline: 0; grid-template-columns: 3.75rem 1fr auto; } .nod__b [data-tot] { padding-inline: 1rem; } .nod__b [data-tot] span { display: inline; }
 }
 @media (max-width: 59.99em) and (orientation: landscape) and (max-height: 32em) { .nod { grid-template: "p h" auto "p t" 1fr / 1fr 1fr; } .nod__h { grid-area: h; } .nod__t { grid-area: t; } .nod__p { grid-area: p; position: sticky; top: calc(var(--bar) + env(safe-area-inset-top)); align-self: start; } .nod__c { height: calc(100dvh - var(--bar) - var(--nav)); } }
+
+/* ---------- materiale ---------- */
+:root { --platou: #edf1f3; --poza: #edf1f3; }
+:root[data-theme=noapte] { --platou: #3f4c54; --poza: #4a5861; }
+.matsus { display: grid; gap: .75rem; }
+.matgr { margin-top: 1.5rem; }
+@media (min-width: 40em) { .matsus { grid-template-columns: minmax(0, 30rem) auto; justify-content: space-between; align-items: center; } }
+.poza { width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: contain; background: var(--poza); }
+.obiecte { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(46%, 12.5rem), 1fr)); gap: .75rem; margin-top: .625rem; }
+.obiecte--s { grid-template-columns: repeat(auto-fill, minmax(min(46%, 10rem), 1fr)); }
+.obiecte a { display: grid; grid-template-rows: auto 1fr; height: 100%; background: var(--sheet); border: 1px solid var(--rule); border-radius: var(--r); overflow: hidden; text-decoration: none; }
+.obiecte a:hover b { text-decoration: underline; text-underline-offset: .15em; }
+.obiecte a > span { padding: .5rem .75rem .75rem; }
+.obiecte b { display: block; font-size: 1.125rem; line-height: 1.2; }
+.obiecte b + span { display: block; color: var(--ink-2); line-height: 1.3; margin-top: .1875rem; }
+.obiecte--s b { font-size: 1.0625rem; } .obiecte--s b + span { font-size: 1rem; }
+.mat .nod__p { background: var(--platou); }
+.mat .pl__f { color: var(--ink-2); top: .5rem; bottom: auto; right: auto; left: .75rem; }
+.mat section > h2 + * { margin-top: .625rem; }
+.mat .nod__f:first-child:not(:has(~ .nod__pas)) { padding-top: .875rem; }
+.pin.pl__t { min-width: 1.75rem; min-height: 0; height: 1.75rem; padding: 0 .375rem; display: grid; place-items: center; border-radius: .875rem; border: 2px solid var(--platou); margin-top: -.5rem; font: 800 1.0625rem/1 var(--cond); overflow: visible; }
+.pin::before { content: ''; position: absolute; inset: -.625rem; }
+.pin::after { content: ''; position: absolute; left: 50%; top: 100%; width: 2px; height: .5rem; margin-left: -1px; background: var(--ink); }
+.pin.is-ales { background: var(--fire); color: #fff; } .pin.is-ales::after { background: var(--fire); }
+.mat .nod__l strong { display: block; font-size: 1.1875rem; font-weight: 750; line-height: 1.2; }
+.mat .nod__l button { font-size: 1.0625rem; }
+.mat .nod__l [aria-pressed=true] { background: var(--sheet); border-color: var(--ink); }
+.mat .nod__l [aria-pressed=true] b { background: var(--fire); border-color: var(--fire); color: #fff; }
+.mat .mat__b { grid-template-columns: 1fr 1fr; } .mat .mat__b.is-un { grid-template-columns: 1fr; } .mat__b .btn { padding-inline: .75rem; }
+.demo { padding: 0 var(--pad); display: grid; gap: .5rem; }
+.demo__s { font-size: 1.1875rem; line-height: 1.35; min-height: 4.9em; }
+#joc .demo__s, #q .demo__s { min-height: 0; }
+.demo__r { display: grid; grid-template-columns: auto 1fr; gap: .75rem; align-items: center; } .demo__r .iconbtn { border: 1.5px solid var(--edge); background: var(--sheet); }
+.demo__e { flex: 1 1 100%; }
+.opt { display: grid; gap: .5rem; } .opt .btn { justify-content: flex-start; text-align: left; }
+.opt .btn:disabled { color: var(--ink); } .opt .is-bun { background: var(--med) !important; border-color: var(--med); color: #fff !important; } .opt .is-rau { background: var(--fire) !important; border-color: var(--fire); color: #fff !important; }
+.fapte { display: grid; border-top: 1px solid var(--rule); } .fapte > div { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 1rem; padding: .625rem 0; border-bottom: 1px solid var(--rule); } .fapte dt { color: var(--ink-2); } .fapte dd { font-weight: 700; } .fapte dd a { display: inline-block; padding: .25rem 0; margin: -.25rem 0; }
+@media (min-width: 60em) { .demo { padding: 0; } .mat .nod__l { gap: .5rem; } .mat .nod__l button { min-height: 0; } .opt { grid-template-columns: 1fr 1fr; } .demo__s { min-height: 4.2em; } }
