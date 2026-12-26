@@ -1,0 +1,24 @@
+{
+  "name": "Ghidul pompierului",
+  "short_name": "Pompieri",
+  "description": "Unelte pentru intervenție, ghiduri și simulatoare pentru pompieri.",
+  "lang": "ro",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#e6eaed",
+  "theme_color": "#ffffff",
+  "categories": ["education", "utilities"],
+  "icons": [
+    { "src": "icons/icon.svg", "sizes": "any", "type": "image/svg+xml" },
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "icons/icon-mask-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "Substanțe periculoase", "url": "./#/adr" },
+    { "name": "Control ARAC", "url": "./#/arac" },
+    { "name": "Resuscitare", "url": "./#/rcp" },
+    { "name": "Harta SITAC", "url": "./#/sitac" }
+  ]
+}
